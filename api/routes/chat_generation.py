@@ -567,7 +567,7 @@ Rules:
                         model=model,
                         messages=messages,
                         system=system_message,
-                        max_tokens=1000,
+                        max_tokens=16000,
                         stream=True,
                         tools=animo_functions["anthropic"]
                     )
