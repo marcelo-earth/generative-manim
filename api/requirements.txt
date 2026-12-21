@@ -7,7 +7,7 @@ manim==0.21.0
 google-cloud-storage==2.10.0
 python-dotenv==1.0.0
 bs4==0.0.1
-anthropic==0.37.1
+anthropic>=0.104.1,<1.0.0
 qianfan==0.3.11
 google-cloud-logging==3.10.0
 flask-cors==3.0.10
