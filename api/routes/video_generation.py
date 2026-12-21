@@ -25,7 +25,7 @@ def generate_manim_code(prompt, engine="openai", model="gpt-5.6-terra"):
         try:
             response = client.messages.create(
                 model=model,
-                max_tokens=1000,
+                max_tokens=16000,
                 system=MANIM_CODE_GENERATION_PROMPT,
                 messages=messages,
             )
