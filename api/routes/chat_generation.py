@@ -25,8 +25,8 @@ FEATHERLESS_BASE_URL = "https://api.featherless.ai/v1"
 MOONSHOT_BASE_URL = "https://api.moonshot.ai/v1"
 
 _ENGINE_DEFAULTS = {
-    "openai": "gpt-5.6-terra",
-    "anthropic": "claude-sonnet-5",
+    "openai": "gpt-6.1-terra",
+    "anthropic": "claude-sonnet-5-5",
     "deepseek": "r1",
     "featherless": "Qwen/Qwen2.5-Coder-7B-Instruct",
     "litellm": "openai/gpt-4o",
@@ -270,7 +270,7 @@ def generate_code_chat():
 
 # What the user can do?
 
-The user can create a new project, add scenes, and generate the video. You can help the user to generate the video by creating the code for the scenes. The user can add custom rules for you, can select a different aspect ratio, and can change the model (the models are: OpenAI GPT-5.6, Anthropic Claude Sonnet 5, and Moonshot AI Kimi K3).
+The user can create a new project, add scenes, and generate the video. You can help the user to generate the video by creating the code for the scenes. The user can add custom rules for you, can select a different aspect ratio, and can change the model (the models are: OpenAI GPT-6.1 Terra, Anthropic Claude Sonnet 5.5, and Moonshot AI Kimi K3).
 
 # Project
 

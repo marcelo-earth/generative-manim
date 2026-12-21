@@ -160,7 +160,7 @@ class TestChatGenerationModelDefaults:
             })
         assert resp.status_code == 200
 
-    def test_openai_default_model_is_gpt_5_6_terra(self, client, monkeypatch):
+    def test_openai_default_model_is_gpt_6_1_terra(self, client, monkeypatch):
         monkeypatch.setenv("OPENAI_API_KEY", "test-key")
         captured = {}
         with mock.patch("openai.OpenAI") as mock_openai:
@@ -169,9 +169,9 @@ class TestChatGenerationModelDefaults:
                 return iter([])
             mock_openai.return_value.responses.create.side_effect = capture
             client.post("/v1/chat/generation", json={"prompt": "test", "engine": "openai"})
-        assert captured.get("model") == "gpt-5.6-terra"
+        assert captured.get("model") == "gpt-6.1-terra"
 
-    def test_anthropic_default_model_is_claude_sonnet_5(self, client, monkeypatch):
+    def test_anthropic_default_model_is_claude_sonnet_5_5(self, client, monkeypatch):
         monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
         captured = {}
         with mock.patch("anthropic.Anthropic") as mock_anthropic:
@@ -180,7 +180,7 @@ class TestChatGenerationModelDefaults:
                 return iter([])
             mock_anthropic.return_value.messages.create.side_effect = capture
             client.post("/v1/chat/generation", json={"prompt": "test", "engine": "anthropic"})
-        assert captured.get("model") == "claude-sonnet-5"
+        assert captured.get("model") == "claude-sonnet-5-5"
 
     def test_moonshot_default_model_is_kimi_k3(self, client, monkeypatch):
         monkeypatch.setenv("MOONSHOT_API_KEY", "test-key")
