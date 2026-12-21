@@ -68,7 +68,7 @@ paths:
                 value:
                   prompt: Draw a blue circle and animate its creation.
                   engine: openai
-                  model: gpt-4o
+                  model: gpt-6.1-terra
               anthropic:
                 summary: Anthropic engine
                 value:
@@ -112,7 +112,7 @@ paths:
                     - role: user
                       content: Create a sine wave animation
                   engine: openai
-                  model: gpt-4o
+                  model: gpt-6.1-terra
               anthropic:
                 summary: Anthropic streaming chat
                 value:
@@ -254,7 +254,7 @@ components:
         model:
           type: string
           description: Model ID for the chosen engine. Defaults to the engine's recommended model if omitted.
-          example: gpt-4o
+          example: gpt-6.1-terra
 
     CodeGenerationResponse:
       type: object
