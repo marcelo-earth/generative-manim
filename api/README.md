@@ -180,8 +180,8 @@ Status is `healthy` when at least one provider key is set, `degraded` when none 
 
 | Engine       | Default model                   | API key env var         |
 | ------------ | ------------------------------- | ----------------------- |
-| `openai`     | `gpt-4o`                        | `OPENAI_API_KEY`        |
-| `anthropic`  | `claude-sonnet-4-6`             | `ANTHROPIC_API_KEY`     |
+| `openai`     | `gpt-6.1-terra`                 | `OPENAI_API_KEY`        |
+| `anthropic`  | `claude-sonnet-5-5`             | `ANTHROPIC_API_KEY`     |
 | `gemini`     | `gemini-2.5-flash`              | `GEMINI_API_KEY`        |
 | `featherless`| `Qwen/Qwen2.5-Coder-7B-Instruct`| `FEATHERLESS_API_KEY`   |
 | `litellm`    | `openai/gpt-4o`                 | `LITELLM_API_KEY`       |
