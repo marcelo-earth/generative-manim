@@ -60,9 +60,13 @@
 
 | 名称 (Name)                   | 描述 (Description)                                           | 引擎 (Engine)              | 阶段 (Phase) |
 | ----------------------------- | ------------------------------------------------------------ | -------------------------- | ------------ |
+| GM GPT-6.3 Astra              | OpenAI 旗舰模型，适用于最困难的项目                         | gpt-6.3-astra              | ✅            |
+| GM GPT-6.2 Sol                | 适用于日常工作的 OpenAI 模型，从编码到智能体                    | gpt-6.2-sol                | ✅            |
+| GM GPT-6.1 Terra              | 默认 OpenAI 模型，快速高效                             | gpt-6.1-terra              | ✅            |
+| GM GPT-6 Luna                 | 最高效的 OpenAI 模型，适用于大批量任务                       | gpt-6-luna                 | ✅            |
 | GM GPT-6 Astra                | 面向复杂推理和编程的最强模型                                | gpt-6-astra                | ✅            |
 | GM GPT-5.6 Sol                 | OpenAI 用于复杂专业及编码工作的前沿模型                      | gpt-5.6-sol                 | ✅            |
-| GM GPT-5.6 Terra               | 默认 OpenAI 模型，兼顾智能与成本                            | gpt-5.6-terra               | ✅            |
+| GM GPT-5.6 Terra               | 上一代 GPT-5.6，兼顾智能与成本                             | gpt-5.6-terra               | ✅            |
 | GM GPT-5.6 Luna                | 速度最快、成本最低的 OpenAI 档位                            | gpt-5.6-luna                | ✅            |
 | GM GPT-4o                     | 由自定义系统提示词（System Prompt）驱动的 OpenAI 最新 GPT 模型 | GPT-4o                     | ✅            |
 | GM o1-mini                    | 精简型 OpenAI 推理模型                                      | o1-mini                    | ✅            |
@@ -71,11 +75,15 @@
 | GM Claude Sonnet              | 经我们自定义系统提示词适配的 Claude Sonnet 3 模型            | claude-3-sonnet-20240229   | ✅            |
 | GM Claude Sonnet 3.5          | 经我们自定义系统提示词适配的 Claude Sonnet 3.5 模型          | claude-3-5-sonnet-20241022 | ✅            |
 | GM Claude Sonnet 4.6          | 经我们自定义系统提示词适配的 Claude Sonnet 4.6 模型          | claude-sonnet-4-6          | ✅            |
-| GM Claude Sonnet 5            | 默认 Anthropic 模型，兼顾速度与智能                          | claude-sonnet-5            | ✅            |
+| GM Claude Sonnet 5            | 上一代 Sonnet                                       | claude-sonnet-5            | ✅            |
 | GM Claude Opus 4.7            | Claude Opus 4.7，用于最高质量的 Anthropic 生成               | claude-opus-4-7            | ✅            |
-| GM Claude Opus 4.8            | 能力最强，长周期智能体任务的最新水平                          | claude-opus-4-8            | ✅            |
+| GM Claude Opus 4.8            | 上一代 Opus                                    | claude-opus-4-8            | ✅            |
 | GM Claude Haiku 4.5           | Claude Haiku 4.5，快速轻量的 Anthropic 生成                  | claude-haiku-4-5-20251001  | ✅            |
-| GM Claude Fable 5             | 能力最强的 Anthropic 模型，用于最具挑战性的推理任务           | claude-fable-5             | ✅            |
+| GM Claude Fable 5             | 上一代 Fable                                 | claude-fable-5             | ✅            |
+| GM Claude Fable 5.2           | 能力最强的 Anthropic 模型，适用于高难度推理和长周期任务         | claude-fable-5-2           | ✅            |
+| GM Claude Opus 5.5            | 适用于长时间运行的智能体编码和知识工作                       | claude-opus-5-5            | ✅            |
+| GM Claude Sonnet 5.5          | 默认 Anthropic 模型，兼顾速度与智能                   | claude-sonnet-5-5          | ✅            |
+| GM Claude Haiku 5.5           | 速度最快的 Claude 模型，适用于大批量任务                  | claude-haiku-5-5           | ✅            |
 | GM Featherless Open Models    | 通过 Featherless 以 OpenAI 兼容的方式访问的托管开源权重模型 | Qwen, DeepSeek, CodeLlama 等 | ✅          |
 | GM LiteLLM Passthrough        | 接受 LiteLLM 支持的任意模型字符串（例如 `openai/gpt-4o`）     | litellm                    | ✅            |
 | GM Gemini 2.5 Flash           | 通过 google-genai SDK 访问的 Google Gemini 2.5 Flash 模型   | gemini-2.5-flash           | ✅            |
