@@ -18,14 +18,14 @@ video_generation_bp = Blueprint('video_generation', __name__)
 MOONSHOT_BASE_URL = "https://api.moonshot.ai/v1"
 
 
-def generate_manim_code(prompt, engine="openai", model="gpt-5.6-terra"):
+def generate_manim_code(prompt, engine="openai", model="gpt-6.1-terra"):
     if model.startswith("claude-"):
         client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
         messages = [{"role": "user", "content": prompt}]
         try:
             response = client.messages.create(
                 model=model,
-                max_tokens=1000,
+                max_tokens=16000,
                 system=MANIM_CODE_GENERATION_PROMPT,
                 messages=messages,
             )
@@ -64,7 +64,6 @@ def generate_manim_code(prompt, engine="openai", model="gpt-5.6-terra"):
             response = client.chat.completions.create(
                 model=model,
                 messages=messages,
-                temperature=0.2,
             )
             code = response.choices[0].message.content
             return code
@@ -88,7 +87,7 @@ def generate_video():
             return err
 
         engine = body.get("engine", "openai")
-        model = body.get("model", "gpt-5.6-terra")
+        model = body.get("model", "gpt-6.1-terra")
         user_id = safe_filename_component(body.get("user_id"), str(uuid.uuid4()))
         project_name = safe_filename_component(body.get("project_name"), "untitled")
         iteration = safe_filename_component(body.get("iteration"), "1")

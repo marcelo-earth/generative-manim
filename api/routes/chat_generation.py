@@ -25,27 +25,28 @@ FEATHERLESS_BASE_URL = "https://api.featherless.ai/v1"
 MOONSHOT_BASE_URL = "https://api.moonshot.ai/v1"
 
 _ENGINE_DEFAULTS = {
-    "openai": "gpt-5.6-terra",
-    "anthropic": "claude-sonnet-5",
+    "openai": "gpt-6.1-terra",
+    "anthropic": "claude-sonnet-5-5",
     "deepseek": "r1",
     "featherless": "Qwen/Qwen2.5-Coder-7B-Instruct",
-    "litellm": "openai/gpt-4o",
+    "litellm": "openai/gpt-6.1-terra",
     "gemini": "gemini-2.5-flash",
     "moonshot": "kimi-k3",
 }
 
 _VALID_MODELS = {
-    "openai": ["gpt-6-astra", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-4o", "o1-mini"],
+    "openai": ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-6-astra", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna"],
     "anthropic": [
+        "claude-fable-5-2",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "claude-haiku-5-5",
         "claude-fable-5",
         "claude-opus-4-8",
         "claude-sonnet-5",
         "claude-sonnet-4-6",
         "claude-opus-4-7",
         "claude-haiku-4-5-20251001",
-        "claude-3-5-sonnet-20241022",
-        "claude-3-5-haiku-20241022",
-        "claude-35-sonnet",
     ],
     "deepseek": ["r1"],
     "featherless": None,
@@ -126,6 +127,34 @@ def manage_conversation_images(messages, new_images_count):
         image_indices = [idx - 1 for idx in image_indices[1:]]
 
     return min(MAX_IMAGES - current_total, new_images_count)
+
+
+def _to_responses_input(messages):
+    """Convert chat-style messages to Responses API input items."""
+    items = []
+    for message in messages:
+        role = message.get("role")
+        content = message.get("content")
+        if role is None:
+            items.append(message)
+        elif role == "function":
+            items.append({"role": "user", "content": f"Result of {message.get('name')}: {content}"})
+        elif content is None:
+            continue
+        elif role == "assistant" and isinstance(content, list):
+            text = "".join(part.get("text", "") for part in content)
+            items.append({"role": role, "content": text})
+        elif isinstance(content, list):
+            parts = [
+                {"type": "input_image", "image_url": part["image_url"]["url"]}
+                if part.get("type") == "image_url"
+                else {"type": "input_text", "text": part.get("text", "")}
+                for part in content
+            ]
+            items.append({"role": role, "content": parts})
+        else:
+            items.append({"role": role, "content": content})
+    return items
 
 
 def _generate_manim_preview(code: str, class_name: str) -> str:
@@ -238,7 +267,7 @@ def generate_code_chat():
 
 # What the user can do?
 
-The user can create a new project, add scenes, and generate the video. You can help the user to generate the video by creating the code for the scenes. The user can add custom rules for you, can select a different aspect ratio, and can change the model (the models are: OpenAI GPT-5.6, Anthropic Claude Sonnet 5, and Moonshot AI Kimi K3).
+The user can create a new project, add scenes, and generate the video. You can help the user to generate the video by creating the code for the scenes. The user can add custom rules for you, can select a different aspect ratio, and can change the model (the models are: OpenAI GPT-6.1 Terra, Anthropic Claude Sonnet 5.5, and Moonshot AI Kimi K3).
 
 # Project
 
@@ -405,11 +434,12 @@ That message should appear after the code, as the last message of the conversati
                 kwargs = {
                     "model": model,
                     "messages": messages,
-                    "temperature": data.get("temperature", 0.2),
                     "max_tokens": data.get("maxTokens", 2048),
                     "stream": True,
                     "drop_params": True,
                 }
+                if not model.startswith("openai/"):
+                    kwargs["temperature"] = data.get("temperature", 0.2)
                 api_key = os.getenv("LITELLM_API_KEY")
                 if api_key:
                     kwargs["api_key"] = api_key
@@ -567,7 +597,7 @@ Rules:
                         model=model,
                         messages=messages,
                         system=system_message,
-                        max_tokens=1000,
+                        max_tokens=16000,
                         stream=True,
                         tools=animo_functions["anthropic"]
                     )
@@ -581,7 +611,15 @@ Rules:
                     for chunk in stream:
                         if chunk.type == "content_block_start":
                             if hasattr(chunk.content_block, 'type'):
-                                if chunk.content_block.type == 'tool_use':
+                                if chunk.content_block.type == 'thinking':
+                                    current_message["content"].append(
+                                        {"type": "thinking", "thinking": "", "signature": ""}
+                                    )
+                                elif chunk.content_block.type == 'redacted_thinking':
+                                    current_message["content"].append(
+                                        {"type": "redacted_thinking", "data": chunk.content_block.data}
+                                    )
+                                elif chunk.content_block.type == 'tool_use':
                                     tool_use_id = chunk.content_block.id
                                     if current_text:
                                         current_message["content"].append({
@@ -604,7 +642,13 @@ Rules:
                                     })
                         
                         elif chunk.type == "content_block_delta":
-                            if hasattr(chunk.delta, 'text'):
+                            if chunk.delta.type == 'thinking_delta':
+                                current_message["content"][-1]["thinking"] += chunk.delta.thinking
+
+                            elif chunk.delta.type == 'signature_delta':
+                                current_message["content"][-1]["signature"] += chunk.delta.signature
+
+                            elif hasattr(chunk.delta, 'text'):
                                 content = chunk.delta.text
                                 if content:
                                     current_text += content
@@ -622,6 +666,9 @@ Rules:
                             if complete_json:
                                 try:
                                     tool_call = json.loads(complete_json)
+                                    for block in current_message["content"]:
+                                        if block["type"] == "tool_use" and block["id"] == tool_use_id:
+                                            block["input"] = tool_call
                                     preview_result = get_preview(
                                         code=tool_call.get('code', ''),
                                         class_name=tool_call.get('class_name', '')
@@ -698,53 +745,63 @@ Rules:
 
         get_preview = _generate_manim_preview
 
+        tools = [
+            {
+                "type": "function",
+                "name": function["name"],
+                "description": function["description"],
+                "parameters": function["parameters"],
+                "strict": False,
+            }
+            for function in animo_functions["openai"]
+        ]
+
         def generate():
             max_retries = 3
             retry_delay = 4  # seconds
 
             while True:
+                output = []
                 for attempt in range(max_retries):
                     try:
-                        stream = client.chat.completions.create(
-                            model=model,
-                            messages=messages,
-                            stream=True,
-                            functions=animo_functions["openai"],
-                            function_call="auto",
-                        )
-                        function_call_data = ""
-                        function_name = ""
-                        for chunk in stream:
-                            if chunk.choices[0].delta.content:
-                                content = chunk.choices[0].delta.content
+                        kwargs = {
+                            "model": model,
+                            "input": _to_responses_input(messages),
+                            "tools": tools,
+                            "stream": True,
+                            "store": False,
+                            # Keeps reasoning across tool calls without storing it
+                            "include": ["reasoning.encrypted_content"],
+                        }
+                        stream = client.responses.create(**kwargs)
+                        for event in stream:
+                            if event.type == "response.output_text.delta":
                                 if is_for_platform:
-                                    text_obj = json.dumps({"type": "text", "text": content})
+                                    text_obj = json.dumps({"type": "text", "text": event.delta})
                                     yield f'{text_obj}\n'
                                 else:
-                                    yield content
-                            elif chunk.choices[0].delta.function_call:
-                                if chunk.choices[0].delta.function_call.name:
-                                    function_name = chunk.choices[0].delta.function_call.name
-                                    if is_for_platform:
-                                        initial_call_obj = json.dumps({
-                                            "type": "function_call",
-                                            "content": "",
-                                            "function_call": {"name": function_name}
-                                        })
-                                        yield f'{initial_call_obj}\n'
-                                if chunk.choices[0].delta.function_call.arguments:
-                                    chunk_data = chunk.choices[0].delta.function_call.arguments
-                                    function_call_data += chunk_data
-                                    if is_for_platform:
-                                        partial_call_obj = json.dumps({
-                                            "type": "function_call",
-                                            "content": "",
-                                            "function_call": {"args": chunk_data}
-                                        })
-                                        yield f'{partial_call_obj}\n'
-                        
+                                    yield event.delta
+                            elif event.type == "response.output_item.added":
+                                if event.item.type == "function_call" and is_for_platform:
+                                    initial_call_obj = json.dumps({
+                                        "type": "function_call",
+                                        "content": "",
+                                        "function_call": {"name": event.item.name}
+                                    })
+                                    yield f'{initial_call_obj}\n'
+                            elif event.type == "response.function_call_arguments.delta":
+                                if is_for_platform:
+                                    partial_call_obj = json.dumps({
+                                        "type": "function_call",
+                                        "content": "",
+                                        "function_call": {"args": event.delta}
+                                    })
+                                    yield f'{partial_call_obj}\n'
+                            elif event.type == "response.completed":
+                                output = event.response.output
+
                         break
-                    
+
                     except APIError:
                         if attempt < max_retries - 1:
                             time.sleep(retry_delay)
@@ -752,72 +809,73 @@ Rules:
                             yield json.dumps({"error": "Max retries reached due to API errors"})
                             return
 
-                if function_call_data:
+                calls = [
+                    item for item in output
+                    if item.type == "function_call" and item.name == "get_preview"
+                ]
+                if not calls:
+                    break
+
+                messages.extend(item.model_dump(exclude_none=True) for item in output)
+                image_messages = []
+
+                for call in calls:
+                    args = json.loads(call.arguments)
+                    result_json = json.loads(get_preview(args['code'], args['class_name']))
+                    function_response = {
+                        "content": result_json.get("message", result_json.get("error")),
+                        "name": "get_preview",
+                        "role": "function"
+                    }
                     messages.append({
-                        "role": "assistant",
-                        "content": None,
-                        "function_call": {
-                            "name": function_name,
-                            "arguments": function_call_data
-                        }
+                        "type": "function_call_output",
+                        "call_id": call.call_id,
+                        "output": str(function_response["content"]),
                     })
 
-                    if function_name == "get_preview":
-                        args = json.loads(function_call_data)
-                        result = get_preview(args['code'], args['class_name'])
-                        result_json = json.loads(result)
-                        function_response = {
-                            "content": result_json.get("message", result_json.get("error")),
-                            "name": "get_preview",
-                            "role": "function"
-                        }
-                        messages.append(function_response)
+                    if is_for_platform:
+                        function_result_obj = json.dumps({
+                            "type": "function_result",
+                            "content": function_response,
+                            "function_call": {"name": call.name}
+                        })
+                        yield f'{function_result_obj}\n'
 
-                        if is_for_platform:
-                            function_result_obj = json.dumps({
-                                "type": "function_result",
-                                "content": function_response,
-                                "function_call": {"name": function_name}
-                            })
-                            yield f'{function_result_obj}\n'
+                    if result_json.get("images"):
+                        image_messages.append(result_json["images"])
 
-                        if result_json.get("images"):
-                            image_message = {
-                                "role": "user",
-                                "content": [
-                                    {
-                                        "type": "text",
-                                        "text": """ASSISTANT_MESSAGE_PREVIEW_GENERATED: This message is not generated by the user, but automatically by you, the assistant when firing the `get_preview` function, this message might not be visible to the user.
-                                        
-                                        The following images are selected frames of the animation generated. Please check these frames and follow the rules: Text should not be overlapping, the space should be used efficiently, use different colors to represent different objects, plus other improvements you can think of.
-                                        
-                                        You can decide now if you want to iterate on the animation (if it's too complex), or just stop here and provide the final code to the user now."""
-                                    }
-                                ]
+                # Frames go after every tool output so calls and results stay together
+                for images in image_messages:
+                    image_message = {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": """ASSISTANT_MESSAGE_PREVIEW_GENERATED: This message is not generated by the user, but automatically by you, the assistant when firing the `get_preview` function, this message might not be visible to the user.
+                                
+                                The following images are selected frames of the animation generated. Please check these frames and follow the rules: Text should not be overlapping, the space should be used efficiently, use different colors to represent different objects, plus other improvements you can think of.
+                                
+                                You can decide now if you want to iterate on the animation (if it's too complex), or just stop here and provide the final code to the user now."""
                             }
+                        ]
+                    }
 
-                            available_slots = manage_conversation_images(messages, len(result_json["images"]))
-                            total_frames = len(result_json["images"])
-                            frame_interval = max(1, total_frames // available_slots)
-                            selected_frames = result_json["images"][::frame_interval][:available_slots]
+                    available_slots = manage_conversation_images(messages, len(images))
+                    total_frames = len(images)
+                    frame_interval = max(1, total_frames // available_slots)
+                    selected_frames = images[::frame_interval][:available_slots]
 
-                            for image in selected_frames:
-                                image_message["content"].append({
-                                    "type": "image_url",
-                                    "image_url": {
-                                        "url": f"data:image/png;base64,{image['base64']}"
-                                    }
-                                })
-                            messages.append(image_message)
+                    for image in selected_frames:
+                        image_message["content"].append({
+                            "type": "image_url",
+                            "image_url": {
+                                "url": f"data:image/png;base64,{image['base64']}"
+                            }
+                        })
+                    messages.append(image_message)
 
-                            if not is_for_platform:
-                                yield json.dumps(image_message)
-
-                        continue
-                    else:
-                        break
-                else:
-                    break
+                    if not is_for_platform:
+                        yield json.dumps(image_message)
 
             final_message = "\n"
             if is_for_platform:

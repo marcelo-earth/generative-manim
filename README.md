@@ -74,24 +74,28 @@ See what's new in each release on the [Animo changelog](https://animo.video/chan
 
 | Name                          | Description                                                               | Engine                     | Phase |
 | ----------------------------- | ------------------------------------------------------------------------- | -------------------------- | ----- |
+| GM GPT-6.3 Astra              | Flagship OpenAI model for the hardest projects                             | gpt-6.3-astra              | ✅    |
+| GM GPT-6.2 Sol                | OpenAI model for everyday work, from coding to agents                      | gpt-6.2-sol                | ✅    |
+| GM GPT-6.1 Terra              | Default OpenAI model, fast and efficient                                   | gpt-6.1-terra              | ✅    |
+| GM GPT-6 Luna                 | Most efficient OpenAI model, for high-volume tasks                         | gpt-6-luna                 | ✅    |
 | GM GPT-6 Astra                | Most capable model for complex reasoning and coding                        | gpt-6-astra                | ✅    |
 | GM GPT-5.6 Sol                | OpenAI's frontier model for complex professional and coding work          | gpt-5.6-sol                | ✅    |
-| GM GPT-5.6 Terra              | Default OpenAI model, balances intelligence and cost                     | gpt-5.6-terra              | ✅    |
+| GM GPT-5.6 Terra              | Previous-generation GPT-5.6, balances intelligence and cost              | gpt-5.6-terra              | ✅    |
 | GM GPT-5.6 Luna               | Fastest, most cost-efficient OpenAI tier                                  | gpt-5.6-luna                | ✅    |
-| GM GPT-4o                     | Latest GPT model from OpenAI powered by a custom System Prompt            | GPT-4o                     | ✅    |
-| GM o1-mini                    | Compact OpenAI reasoning model                                            | o1-mini                    | ✅    |
 | GM GPT-3.5 Fine Tuned         | First Fine-tuned model of GPT-3.5                                         | GPT-3.5                    | ✅    |
 | GM GPT-3.5 Physics Fine Tuned | Fine-tuned GPT-3.5 model trained to generate Physics animations           | GPT-3.5                    | ✅    |
-| GM Claude Sonnet              | Claude Sonnet 3 model from Sonnet adapted with our custom System Prompt   | claude-3-sonnet-20240229   | ✅    |
-| GM Claude Sonnet 3.5          | Claude Sonnet 3.5 model from Sonnet adapted with our custom System Prompt | claude-3-5-sonnet-20241022 | ✅    |
 | GM Claude Sonnet 4.6          | Claude Sonnet 4.6 adapted with our custom System Prompt                  | claude-sonnet-4-6          | ✅    |
-| GM Claude Sonnet 5            | Default Anthropic model, best combination of speed and intelligence      | claude-sonnet-5            | ✅    |
+| GM Claude Sonnet 5            | Previous-generation Sonnet                                               | claude-sonnet-5            | ✅    |
 | GM Claude Opus 4.7            | Claude Opus 4.7 for highest-quality Anthropic generation                  | claude-opus-4-7            | ✅    |
-| GM Claude Opus 4.8            | Highest capability, state of the art on long-horizon agentic work        | claude-opus-4-8            | ✅    |
+| GM Claude Opus 4.8            | Previous-generation Opus                                                 | claude-opus-4-8            | ✅    |
 | GM Claude Haiku 4.5           | Claude Haiku 4.5 for fast, lightweight Anthropic generation               | claude-haiku-4-5-20251001  | ✅    |
-| GM Claude Fable 5             | Most capable Anthropic model, for the most demanding reasoning           | claude-fable-5             | ✅    |
+| GM Claude Fable 5             | Previous-generation Fable                                                | claude-fable-5             | ✅    |
+| GM Claude Fable 5.2           | Most capable Anthropic model, for demanding reasoning and long-horizon work | claude-fable-5-2           | ✅    |
+| GM Claude Opus 5.5            | For long-running agentic coding and knowledge work                       | claude-opus-5-5            | ✅    |
+| GM Claude Sonnet 5.5          | Default Anthropic model, best combination of speed and intelligence      | claude-sonnet-5-5          | ✅    |
+| GM Claude Haiku 5.5           | Fastest Claude model, for high-volume tasks                              | claude-haiku-5-5           | ✅    |
 | GM Featherless Open Models    | OpenAI-compatible access to hosted open-weight models via Featherless     | Qwen, DeepSeek, CodeLlama, etc. | ✅ |
-| GM LiteLLM Passthrough        | Accepts any model string supported by LiteLLM (e.g. `openai/gpt-4o`)     | litellm                    | ✅    |
+| GM LiteLLM Passthrough        | Accepts any model string supported by LiteLLM (e.g. `openai/gpt-6.1-terra`)     | litellm                    | ✅    |
 | GM Gemini 2.5 Flash           | Google's Gemini 2.5 Flash accessed via google-genai SDK                  | gemini-2.5-flash           | ✅    |
 | GM Gemini 2.5 Pro             | Google's Gemini 2.5 Pro accessed via google-genai SDK                    | gemini-2.5-pro             | ✅    |
 | GM Gemini 3 Flash             | Google's Gemini 3 Flash preview accessed via google-genai SDK            | gemini-3-flash-preview     | ✅    |
