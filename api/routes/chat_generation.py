@@ -35,7 +35,7 @@ _ENGINE_DEFAULTS = {
 }
 
 _VALID_MODELS = {
-    "openai": ["gpt-6-astra", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-4o", "o1-mini"],
+    "openai": ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-6-astra", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-4o", "o1-mini"],
     "anthropic": [
         "claude-fable-5-2",
         "claude-opus-5-5",
