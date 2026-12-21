@@ -636,6 +636,9 @@ Rules:
                             if complete_json:
                                 try:
                                     tool_call = json.loads(complete_json)
+                                    for block in current_message["content"]:
+                                        if block["type"] == "tool_use" and block["id"] == tool_use_id:
+                                            block["input"] = tool_call
                                     preview_result = get_preview(
                                         code=tool_call.get('code', ''),
                                         class_name=tool_call.get('class_name', '')
