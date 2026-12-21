@@ -81,7 +81,7 @@ class TestChatGenerationEngineValidation:
         with mock.patch("openai.OpenAI") as mock_openai:
             mock_stream = mock.MagicMock()
             mock_stream.__iter__ = mock.Mock(return_value=iter([]))
-            mock_openai.return_value.chat.completions.create.return_value = mock_stream
+            mock_openai.return_value.responses.create.return_value = mock_stream
             resp = client.post("/v1/chat/generation", json={
                 "prompt": "draw a circle",
                 "engine": "openai",
@@ -152,7 +152,7 @@ class TestChatGenerationModelDefaults:
     def test_gpt_6_astra_passes_validation(self, client, monkeypatch):
         monkeypatch.setenv("OPENAI_API_KEY", "test-key")
         with mock.patch("openai.OpenAI") as mock_openai:
-            mock_openai.return_value.chat.completions.create.return_value = iter([])
+            mock_openai.return_value.responses.create.return_value = iter([])
             resp = client.post("/v1/chat/generation", json={
                 "prompt": "draw a circle",
                 "engine": "openai",
@@ -167,7 +167,7 @@ class TestChatGenerationModelDefaults:
             def capture(**kwargs):
                 captured.update(kwargs)
                 return iter([])
-            mock_openai.return_value.chat.completions.create.side_effect = capture
+            mock_openai.return_value.responses.create.side_effect = capture
             client.post("/v1/chat/generation", json={"prompt": "test", "engine": "openai"})
         assert captured.get("model") == "gpt-5.6-terra"
 
@@ -202,12 +202,12 @@ class TestChatGenerationPromptMessages:
             def capture(**kwargs):
                 captured.update(kwargs)
                 return iter([])
-            mock_openai.return_value.chat.completions.create.side_effect = capture
+            mock_openai.return_value.responses.create.side_effect = capture
             client.post("/v1/chat/generation", json={
                 "prompt": "draw a blue circle",
                 "engine": "openai",
             })
-        messages = captured.get("messages", [])
+        messages = captured.get("input", [])
         user_messages = [m for m in messages if m.get("role") == "user"]
         assert any("blue circle" in str(m.get("content", "")) for m in user_messages)
 
@@ -215,3 +215,37 @@ class TestChatGenerationPromptMessages:
         resp = client.post("/v1/chat/generation",
                            content_type="application/json", data="")
         assert resp.status_code == 400
+
+
+class TestOpenAIPreviewLoop:
+    def test_preview_result_is_sent_back(self, client, monkeypatch):
+        monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+        call = mock.MagicMock()
+        call.type = "function_call"
+        call.name = "get_preview"
+        call.call_id = "call_1"
+        call.arguments = '{"code": "x", "class_name": "GenScene"}'
+        call.model_dump.return_value = {"type": "function_call", "call_id": "call_1"}
+        first = mock.MagicMock(type="response.completed")
+        first.response.output = [call]
+        second = mock.MagicMock(type="response.output_text.delta", delta="done")
+        requests = []
+        streams = iter([[first], [second]])
+
+        def capture(**kwargs):
+            requests.append(kwargs)
+            return iter(next(streams))
+
+        preview = '{"message": "ok", "images": [{"base64": "aGk="}]}'
+        with mock.patch("openai.OpenAI") as mock_openai, mock.patch(
+            "api.routes.chat_generation._generate_manim_preview", return_value=preview
+        ):
+            mock_openai.return_value.responses.create.side_effect = capture
+            resp = client.post("/v1/chat/generation", json={"prompt": "draw", "engine": "openai"})
+            body = resp.get_data(as_text=True)
+
+        assert "done" in body
+        assert requests[0]["store"] is False
+        items = requests[1]["input"]
+        assert {"type": "function_call_output", "call_id": "call_1", "output": "ok"} in items
+        assert items[-1]["content"][-1]["type"] == "input_image"
