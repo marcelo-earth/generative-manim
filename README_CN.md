@@ -68,12 +68,8 @@
 | GM GPT-5.6 Sol                 | OpenAI 用于复杂专业及编码工作的前沿模型                      | gpt-5.6-sol                 | ✅            |
 | GM GPT-5.6 Terra               | 上一代 GPT-5.6，兼顾智能与成本                             | gpt-5.6-terra               | ✅            |
 | GM GPT-5.6 Luna                | 速度最快、成本最低的 OpenAI 档位                            | gpt-5.6-luna                | ✅            |
-| GM GPT-4o                     | 由自定义系统提示词（System Prompt）驱动的 OpenAI 最新 GPT 模型 | GPT-4o                     | ✅            |
-| GM o1-mini                    | 精简型 OpenAI 推理模型                                      | o1-mini                    | ✅            |
 | GM GPT-3.5 Fine Tuned         | 首个 GPT-3.5 微调模型                                        | GPT-3.5                    | ✅            |
 | GM GPT-3.5 Physics Fine Tuned | 经训练用于生成物理动画的 GPT-3.5 微调模型                    | GPT-3.5                    | ✅            |
-| GM Claude Sonnet              | 经我们自定义系统提示词适配的 Claude Sonnet 3 模型            | claude-3-sonnet-20240229   | ✅            |
-| GM Claude Sonnet 3.5          | 经我们自定义系统提示词适配的 Claude Sonnet 3.5 模型          | claude-3-5-sonnet-20241022 | ✅            |
 | GM Claude Sonnet 4.6          | 经我们自定义系统提示词适配的 Claude Sonnet 4.6 模型          | claude-sonnet-4-6          | ✅            |
 | GM Claude Sonnet 5            | 上一代 Sonnet                                       | claude-sonnet-5            | ✅            |
 | GM Claude Opus 4.7            | Claude Opus 4.7，用于最高质量的 Anthropic 生成               | claude-opus-4-7            | ✅            |
@@ -85,7 +81,7 @@
 | GM Claude Sonnet 5.5          | 默认 Anthropic 模型，兼顾速度与智能                   | claude-sonnet-5-5          | ✅            |
 | GM Claude Haiku 5.5           | 速度最快的 Claude 模型，适用于大批量任务                  | claude-haiku-5-5           | ✅            |
 | GM Featherless Open Models    | 通过 Featherless 以 OpenAI 兼容的方式访问的托管开源权重模型 | Qwen, DeepSeek, CodeLlama 等 | ✅          |
-| GM LiteLLM Passthrough        | 接受 LiteLLM 支持的任意模型字符串（例如 `openai/gpt-4o`）     | litellm                    | ✅            |
+| GM LiteLLM Passthrough        | 接受 LiteLLM 支持的任意模型字符串（例如 `openai/gpt-6.1-terra`）     | litellm                    | ✅            |
 | GM Gemini 2.5 Flash           | 通过 google-genai SDK 访问的 Google Gemini 2.5 Flash 模型   | gemini-2.5-flash           | ✅            |
 | GM Gemini 2.5 Pro             | 通过 google-genai SDK 访问的 Google Gemini 2.5 Pro 模型     | gemini-2.5-pro             | ✅            |
 | GM Gemini 3 Flash             | 通过 google-genai SDK 访问的 Google Gemini 3 Flash 预览版   | gemini-3-flash-preview     | ✅            |
