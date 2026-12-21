@@ -11,7 +11,11 @@ _ENGINES = {
         "env_var": "OPENAI_API_KEY",
         "default": "gpt-5.6-terra",
         "models": [
-            {"id": "gpt-6-astra", "description": "GPT-6 Astra: most capable model for complex reasoning and coding"},
+            {"id": "gpt-6.3-astra", "description": "GPT-6.3 Astra: flagship model for the hardest projects"},
+            {"id": "gpt-6.2-sol", "description": "GPT-6.2 Sol: everyday work, from coding to agents"},
+            {"id": "gpt-6.1-terra", "description": "GPT-6.1 Terra: fast, efficient model with clear writing"},
+            {"id": "gpt-6-luna", "description": "GPT-6 Luna: most efficient, for focused high-volume tasks"},
+            {"id": "gpt-6-astra", "description": "GPT-6 Astra: previous-generation Astra"},
             {"id": "gpt-5.6-sol", "description": "GPT-5.6 Sol: frontier model for complex professional work"},
             {"id": "gpt-5.6-terra", "description": "GPT-5.6 Terra: balances intelligence and cost"},
             {"id": "gpt-5.6-luna", "description": "GPT-5.6 Luna: fastest, most cost-efficient tier"},
