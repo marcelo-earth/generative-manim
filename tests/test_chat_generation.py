@@ -249,3 +249,44 @@ class TestOpenAIPreviewLoop:
         items = requests[1]["input"]
         assert {"type": "function_call_output", "call_id": "call_1", "output": "ok"} in items
         assert items[-1]["content"][-1]["type"] == "input_image"
+
+
+class TestAnthropicPreviewLoop:
+    def test_thinking_and_tool_input_are_sent_back(self, client, monkeypatch):
+        from types import SimpleNamespace as NS
+
+        monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+
+        def start(**block):
+            return NS(type="content_block_start", content_block=NS(**block))
+
+        def delta(**fields):
+            return NS(type="content_block_delta", delta=NS(**fields))
+
+        first = [
+            start(type="thinking"),
+            delta(type="thinking_delta", thinking="hmm"),
+            delta(type="signature_delta", signature="sig"),
+            NS(type="content_block_stop"),
+            start(type="tool_use", id="tool_1"),
+            delta(type="input_json_delta", partial_json='{"code": "x", "class_name": "GenScene"}'),
+            NS(type="content_block_stop"),
+            NS(type="message_stop"),
+        ]
+        requests = []
+        streams = iter([first, [NS(type="message_stop")]])
+
+        def capture(**kwargs):
+            requests.append(kwargs)
+            return iter(next(streams))
+
+        preview = '{"images": [{"base64": "aGk="}]}'
+        with mock.patch("anthropic.Anthropic") as mock_anthropic, mock.patch(
+            "api.routes.chat_generation._generate_manim_preview", return_value=preview
+        ):
+            mock_anthropic.return_value.messages.create.side_effect = capture
+            client.post("/v1/chat/generation", json={"prompt": "draw", "engine": "anthropic"}).get_data()
+
+        blocks = requests[1]["messages"][1]["content"]
+        assert blocks[0] == {"type": "thinking", "thinking": "hmm", "signature": "sig"}
+        assert blocks[1]["input"] == {"code": "x", "class_name": "GenScene"}
