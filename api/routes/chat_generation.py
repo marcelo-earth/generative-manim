@@ -29,7 +29,7 @@ _ENGINE_DEFAULTS = {
     "anthropic": "claude-sonnet-5-5",
     "deepseek": "r1",
     "featherless": "Qwen/Qwen2.5-Coder-7B-Instruct",
-    "litellm": "openai/gpt-4o",
+    "litellm": "openai/gpt-6.1-terra",
     "gemini": "gemini-2.5-flash",
     "moonshot": "kimi-k3",
 }
