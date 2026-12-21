@@ -85,7 +85,7 @@ class TestChatGenerationEngineValidation:
             resp = client.post("/v1/chat/generation", json={
                 "prompt": "draw a circle",
                 "engine": "openai",
-                "model": "o1-mini",
+                "model": "gpt-6.1-terra",
             })
         assert resp.status_code == 200
 

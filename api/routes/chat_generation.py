@@ -35,7 +35,7 @@ _ENGINE_DEFAULTS = {
 }
 
 _VALID_MODELS = {
-    "openai": ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-6-astra", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-4o", "o1-mini"],
+    "openai": ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-6-astra", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna"],
     "anthropic": [
         "claude-fable-5-2",
         "claude-opus-5-5",
@@ -773,10 +773,9 @@ Rules:
                             "tools": tools,
                             "stream": True,
                             "store": False,
-                        }
-                        if not model.startswith("gpt-4"):
                             # Keeps reasoning across tool calls without storing it
-                            kwargs["include"] = ["reasoning.encrypted_content"]
+                            "include": ["reasoning.encrypted_content"],
+                        }
                         stream = client.responses.create(**kwargs)
                         for event in stream:
                             if event.type == "response.output_text.delta":
