@@ -65,7 +65,7 @@ class TestCodeGenerationOpenAI:
                 return _make_openai_response("code")
             mock_client.return_value.chat.completions.create.side_effect = capture
             client.post("/v1/code/generation", json={"prompt": "test", "engine": "openai"})
-        assert captured.get("model") == "gpt-5.6-terra"
+        assert captured.get("model") == "gpt-6.1-terra"
 
     def test_custom_model_forwarded(self, client, monkeypatch):
         monkeypatch.setenv("OPENAI_API_KEY", "test-key")
@@ -127,7 +127,7 @@ class TestCodeGenerationAnthropic:
                 return _make_anthropic_response("code")
             mock_anthropic.return_value.messages.create.side_effect = capture
             client.post("/v1/code/generation", json={"prompt": "test", "engine": "anthropic"})
-        assert captured.get("model") == "claude-sonnet-5"
+        assert captured.get("model") == "claude-sonnet-5-5"
 
     def test_does_not_send_temperature(self, client, monkeypatch):
         # Current Claude models reject `temperature` with a 400

@@ -13,8 +13,8 @@ code_generation_bp = Blueprint('code_generation', __name__)
 
 
 ENGINE_DEFAULTS = {
-    "openai": "gpt-5.6-terra",
-    "anthropic": "claude-sonnet-5",
+    "openai": "gpt-6.1-terra",
+    "anthropic": "claude-sonnet-5-5",
     "featherless": "Qwen/Qwen2.5-Coder-7B-Instruct",
     "gemini": "gemini-2.5-flash",
     "litellm": "openai/gpt-4o",
