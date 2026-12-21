@@ -184,5 +184,5 @@ Status is `healthy` when at least one provider key is set, `degraded` when none 
 | `anthropic`  | `claude-sonnet-5-5`             | `ANTHROPIC_API_KEY`     |
 | `gemini`     | `gemini-2.5-flash`              | `GEMINI_API_KEY`        |
 | `featherless`| `Qwen/Qwen2.5-Coder-7B-Instruct`| `FEATHERLESS_API_KEY`   |
-| `litellm`    | `openai/gpt-4o`                 | `LITELLM_API_KEY`       |
+| `litellm`    | `openai/gpt-6.1-terra`          | `LITELLM_API_KEY`       |
 | `moonshot`   | `kimi-k3`                       | `MOONSHOT_API_KEY`      |
