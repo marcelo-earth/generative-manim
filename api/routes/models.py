@@ -60,9 +60,9 @@ _ENGINES = {
     },
     "litellm": {
         "env_var": "LITELLM_API_KEY",
-        "default": "openai/gpt-4o",
+        "default": "openai/gpt-6.1-terra",
         "models": [],
-        "note": "Accepts any model string supported by LiteLLM (e.g. openai/gpt-4o, anthropic/claude-sonnet-4-6).",
+        "note": "Accepts any model string supported by LiteLLM (e.g. openai/gpt-6.1-terra, anthropic/claude-sonnet-5-5).",
     },
     "moonshot": {
         "env_var": "MOONSHOT_API_KEY",
