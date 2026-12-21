@@ -437,11 +437,12 @@ That message should appear after the code, as the last message of the conversati
                 kwargs = {
                     "model": model,
                     "messages": messages,
-                    "temperature": data.get("temperature", 0.2),
                     "max_tokens": data.get("maxTokens", 2048),
                     "stream": True,
                     "drop_params": True,
                 }
+                if not model.startswith("openai/"):
+                    kwargs["temperature"] = data.get("temperature", 0.2)
                 api_key = os.getenv("LITELLM_API_KEY")
                 if api_key:
                     kwargs["api_key"] = api_key

@@ -77,9 +77,10 @@ def generate_code():
             kwargs = {
                 "model": model,
                 "messages": messages,
-                "temperature": 0.2,
                 "drop_params": True,
             }
+            if not model.startswith("openai/"):
+                kwargs["temperature"] = 0.2
             api_key = os.getenv("LITELLM_API_KEY")
             if api_key:
                 kwargs["api_key"] = api_key
