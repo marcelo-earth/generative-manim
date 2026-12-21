@@ -59,9 +59,13 @@
 
 | 이름                          | 설명                                                                          | 엔진                       | 단계 |
 | ----------------------------- | ----------------------------------------------------------------------------- | -------------------------- | ----- |
+| GM GPT-6.3 Astra              | 가장 어려운 프로젝트를 위한 OpenAI 플래그십 모델                                 | gpt-6.3-astra              | ✅    |
+| GM GPT-6.2 Sol                | 코딩부터 에이전트까지 일상 업무용 OpenAI 모델                                   | gpt-6.2-sol                | ✅    |
+| GM GPT-6.1 Terra              | 빠르고 효율적인 OpenAI 기본 모델                                          | gpt-6.1-terra              | ✅    |
+| GM GPT-6 Luna                 | 대량 작업에 적합한 가장 효율적인 OpenAI 모델                                   | gpt-6-luna                 | ✅    |
 | GM GPT-6 Astra                | 복잡한 추론과 코딩을 위한 최고 성능 모델                                        | gpt-6-astra                | ✅    |
 | GM GPT-5.6 Sol                 | 복잡한 전문적 및 코딩 작업을 위한 OpenAI의 프론티어 모델                       | gpt-5.6-sol                 | ✅    |
-| GM GPT-5.6 Terra               | 지능과 비용의 균형을 맞춘 OpenAI 기본 모델                                    | gpt-5.6-terra               | ✅    |
+| GM GPT-5.6 Terra               | 지능과 비용의 균형을 맞춘 이전 세대 GPT-5.6                                   | gpt-5.6-terra               | ✅    |
 | GM GPT-5.6 Luna                | 가장 빠르고 비용 효율적인 OpenAI 등급                                        | gpt-5.6-luna                | ✅    |
 | GM GPT-4o                     | 커스텀 System Prompt로 구동되는 OpenAI의 최신 GPT 모델                         | GPT-4o                     | ✅    |
 | GM o1-mini                    | 경량 OpenAI 추론 모델                                                        | o1-mini                     | ✅    |
@@ -70,11 +74,15 @@
 | GM Claude Sonnet              | 커스텀 System Prompt로 적용된 Claude Sonnet 3 모델                            | claude-3-sonnet-20240229   | ✅    |
 | GM Claude Sonnet 3.5          | 커스텀 System Prompt로 적용된 Claude Sonnet 3.5 모델                          | claude-3-5-sonnet-20241022 | ✅    |
 | GM Claude Sonnet 4.6          | 커스텀 System Prompt로 적용된 Claude Sonnet 4.6 모델                          | claude-sonnet-4-6          | ✅    |
-| GM Claude Sonnet 5            | 속도와 지능의 균형이 가장 뛰어난 Anthropic 기본 모델                          | claude-sonnet-5            | ✅    |
+| GM Claude Sonnet 5            | 이전 세대 Sonnet                                                | claude-sonnet-5            | ✅    |
 | GM Claude Opus 4.7            | 최고 품질의 Anthropic 생성을 위한 Claude Opus 4.7                             | claude-opus-4-7            | ✅    |
-| GM Claude Opus 4.8            | 최고 수준의 성능, 장기 에이전틱 작업에서 최첨단 성능                          | claude-opus-4-8            | ✅    |
+| GM Claude Opus 4.8            | 이전 세대 Opus                                              | claude-opus-4-8            | ✅    |
 | GM Claude Haiku 4.5           | 빠르고 가벼운 Anthropic 생성을 위한 Claude Haiku 4.5                          | claude-haiku-4-5-20251001  | ✅    |
-| GM Claude Fable 5             | 가장 까다로운 추론 작업을 위한 Anthropic의 가장 강력한 모델                    | claude-fable-5             | ✅    |
+| GM Claude Fable 5             | 이전 세대 Fable                                               | claude-fable-5             | ✅    |
+| GM Claude Fable 5.2           | 까다로운 추론과 장기 작업을 위한 Anthropic의 가장 강력한 모델                   | claude-fable-5-2           | ✅    |
+| GM Claude Opus 5.5            | 장시간 실행되는 에이전틱 코딩과 지식 작업용                                  | claude-opus-5-5            | ✅    |
+| GM Claude Sonnet 5.5          | 속도와 지능의 균형이 가장 뛰어난 Anthropic 기본 모델                        | claude-sonnet-5-5          | ✅    |
+| GM Claude Haiku 5.5           | 대량 작업에 적합한 가장 빠른 Claude 모델                                | claude-haiku-5-5           | ✅    |
 | GM Featherless Open Models    | Featherless를 통해 호스팅된 오픈 웨이트 모델에 대한 OpenAI 호환 접근          | Qwen, DeepSeek, CodeLlama, 등 | ✅ |
 | GM LiteLLM Passthrough        | LiteLLM이 지원하는 모든 모델 문자열을 허용 (예: `openai/gpt-4o`)              | litellm                    | ✅    |
 | GM Gemini 2.5 Flash           | google-genai SDK를 통해 접근하는 Google의 Gemini 2.5 Flash                    | gemini-2.5-flash           | ✅    |
