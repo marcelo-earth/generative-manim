@@ -9,7 +9,7 @@ models_bp = Blueprint("models", __name__)
 _ENGINES = {
     "openai": {
         "env_var": "OPENAI_API_KEY",
-        "default": "gpt-5.6-terra",
+        "default": "gpt-6.1-terra",
         "models": [
             {"id": "gpt-6.3-astra", "description": "GPT-6.3 Astra: flagship model for the hardest projects"},
             {"id": "gpt-6.2-sol", "description": "GPT-6.2 Sol: everyday work, from coding to agents"},
@@ -25,7 +25,7 @@ _ENGINES = {
     },
     "anthropic": {
         "env_var": "ANTHROPIC_API_KEY",
-        "default": "claude-sonnet-5",
+        "default": "claude-sonnet-5-5",
         "models": [
             {"id": "claude-fable-5-2", "description": "Claude Fable 5.2: most capable model, for demanding reasoning and long-horizon agentic work"},
             {"id": "claude-opus-5-5", "description": "Claude Opus 5.5: long-running agentic coding and knowledge work"},
