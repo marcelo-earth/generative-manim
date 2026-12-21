@@ -19,8 +19,6 @@ _ENGINES = {
             {"id": "gpt-5.6-sol", "description": "GPT-5.6 Sol: frontier model for complex professional work"},
             {"id": "gpt-5.6-terra", "description": "GPT-5.6 Terra: balances intelligence and cost"},
             {"id": "gpt-5.6-luna", "description": "GPT-5.6 Luna: fastest, most cost-efficient tier"},
-            {"id": "gpt-4o", "description": "GPT-4o: OpenAI's multimodal model"},
-            {"id": "o1-mini", "description": "o1-mini: compact reasoning model"},
         ],
     },
     "anthropic": {
@@ -37,7 +35,6 @@ _ENGINES = {
             {"id": "claude-sonnet-4-6", "description": "Claude Sonnet 4.6: previous-generation balanced model"},
             {"id": "claude-opus-4-7", "description": "Claude Opus 4.7: previous-generation Opus"},
             {"id": "claude-haiku-4-5-20251001", "description": "Claude Haiku 4.5: previous-generation Haiku"},
-            {"id": "claude-3-5-sonnet-20241022", "description": "Claude 3.5 Sonnet (legacy)"},
         ],
     },
     "gemini": {
