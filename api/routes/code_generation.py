@@ -17,7 +17,7 @@ ENGINE_DEFAULTS = {
     "anthropic": "claude-sonnet-5-5",
     "featherless": "Qwen/Qwen2.5-Coder-7B-Instruct",
     "gemini": "gemini-2.5-flash",
-    "litellm": "openai/gpt-4o",
+    "litellm": "openai/gpt-6.1-terra",
     "moonshot": "kimi-k3",
 }
 
@@ -93,7 +93,7 @@ def generate_code():
             return unauthorized("Authentication failed: check LITELLM_API_KEY", code="auth_failed")
         except NotFoundError:
             return not_found(
-                "Model not found: use provider/model format (e.g. openai/gpt-4o)",
+                "Model not found: use provider/model format (e.g. openai/gpt-6.1-terra)",
                 code="model_not_found",
             )
         except RateLimitError:
