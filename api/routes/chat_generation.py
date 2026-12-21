@@ -581,7 +581,15 @@ Rules:
                     for chunk in stream:
                         if chunk.type == "content_block_start":
                             if hasattr(chunk.content_block, 'type'):
-                                if chunk.content_block.type == 'tool_use':
+                                if chunk.content_block.type == 'thinking':
+                                    current_message["content"].append(
+                                        {"type": "thinking", "thinking": "", "signature": ""}
+                                    )
+                                elif chunk.content_block.type == 'redacted_thinking':
+                                    current_message["content"].append(
+                                        {"type": "redacted_thinking", "data": chunk.content_block.data}
+                                    )
+                                elif chunk.content_block.type == 'tool_use':
                                     tool_use_id = chunk.content_block.id
                                     if current_text:
                                         current_message["content"].append({
@@ -604,7 +612,13 @@ Rules:
                                     })
                         
                         elif chunk.type == "content_block_delta":
-                            if hasattr(chunk.delta, 'text'):
+                            if chunk.delta.type == 'thinking_delta':
+                                current_message["content"][-1]["thinking"] += chunk.delta.thinking
+
+                            elif chunk.delta.type == 'signature_delta':
+                                current_message["content"][-1]["signature"] += chunk.delta.signature
+
+                            elif hasattr(chunk.delta, 'text'):
                                 content = chunk.delta.text
                                 if content:
                                     current_text += content
