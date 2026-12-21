@@ -134,10 +134,12 @@ def generate_code():
 
         try:
             client = get_openai_compatible_client(engine)
+            # OpenAI reasoning models reject a custom temperature
+            sampling = {} if engine == "openai" else {"temperature": 0.2}
             response = client.chat.completions.create(
                 model=model,
                 messages=messages,
-                temperature=0.2,
+                **sampling,
             )
 
             code = response.choices[0].message.content
