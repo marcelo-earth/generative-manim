@@ -59,9 +59,13 @@ Los **modelos** son el núcleo de Generative Manim. Un modelo es una forma de co
 
 | Nombre                        | Descripción                                                                       | Motor                      | Fase |
 | ----------------------------- | --------------------------------------------------------------------------------- | -------------------------- | ----- |
+| GM GPT-6.3 Astra              | Modelo insignia de OpenAI para los proyectos más difíciles                        | gpt-6.3-astra              | ✅    |
+| GM GPT-6.2 Sol                | Modelo de OpenAI para el trabajo diario, de código a agentes                      | gpt-6.2-sol                | ✅    |
+| GM GPT-6.1 Terra              | Modelo predeterminado de OpenAI, rápido y eficiente                               | gpt-6.1-terra              | ✅    |
+| GM GPT-6 Luna                 | Modelo más eficiente de OpenAI, para tareas de alto volumen                       | gpt-6-luna                 | ✅    |
 | GM GPT-6 Astra                | Modelo más capaz para razonamiento y programación complejos                       | gpt-6-astra                | ✅    |
 | GM GPT-5.6 Sol                 | Modelo de frontera de OpenAI para trabajo profesional y de código complejo        | gpt-5.6-sol                 | ✅    |
-| GM GPT-5.6 Terra               | Modelo predeterminado de OpenAI, equilibra inteligencia y costo                  | gpt-5.6-terra               | ✅    |
+| GM GPT-5.6 Terra               | GPT-5.6 de la generación anterior, equilibra inteligencia y costo                | gpt-5.6-terra               | ✅    |
 | GM GPT-5.6 Luna                | Nivel de OpenAI más rápido y económico                                          | gpt-5.6-luna                | ✅    |
 | GM GPT-4o                     | Último modelo GPT de OpenAI impulsado por un System Prompt personalizado           | GPT-4o                     | ✅    |
 | GM o1-mini                    | Modelo de razonamiento compacto de OpenAI                                        | o1-mini                     | ✅    |
@@ -70,11 +74,15 @@ Los **modelos** son el núcleo de Generative Manim. Un modelo es una forma de co
 | GM Claude Sonnet              | Modelo Claude Sonnet 3 adaptado con nuestro System Prompt personalizado           | claude-3-sonnet-20240229   | ✅    |
 | GM Claude Sonnet 3.5          | Modelo Claude Sonnet 3.5 adaptado con nuestro System Prompt personalizado         | claude-3-5-sonnet-20241022 | ✅    |
 | GM Claude Sonnet 4.6          | Modelo Claude Sonnet 4.6 adaptado con nuestro System Prompt personalizado        | claude-sonnet-4-6          | ✅    |
-| GM Claude Sonnet 5            | Modelo predeterminado de Anthropic, mejor combinación de velocidad e inteligencia | claude-sonnet-5            | ✅    |
+| GM Claude Sonnet 5            | Sonnet de la generación anterior                                                  | claude-sonnet-5            | ✅    |
 | GM Claude Opus 4.7            | Claude Opus 4.7 para generación de la más alta calidad en Anthropic              | claude-opus-4-7            | ✅    |
-| GM Claude Opus 4.8            | Máxima capacidad, estado del arte en trabajo agéntico de largo horizonte          | claude-opus-4-8            | ✅    |
+| GM Claude Opus 4.8            | Opus de la generación anterior                                                    | claude-opus-4-8            | ✅    |
 | GM Claude Haiku 4.5           | Claude Haiku 4.5 para generación rápida y ligera en Anthropic                     | claude-haiku-4-5-20251001  | ✅    |
-| GM Claude Fable 5             | Modelo más capaz de Anthropic, para el razonamiento más exigente                 | claude-fable-5             | ✅    |
+| GM Claude Fable 5             | Fable de la generación anterior                                                  | claude-fable-5             | ✅    |
+| GM Claude Fable 5.2           | Modelo más capaz de Anthropic, para razonamiento exigente y trabajo de largo horizonte | claude-fable-5-2           | ✅    |
+| GM Claude Opus 5.5            | Para programación agéntica y trabajo de conocimiento de larga duración           | claude-opus-5-5            | ✅    |
+| GM Claude Sonnet 5.5          | Modelo predeterminado de Anthropic, mejor combinación de velocidad e inteligencia | claude-sonnet-5-5          | ✅    |
+| GM Claude Haiku 5.5           | Modelo Claude más rápido, para tareas de alto volumen                            | claude-haiku-5-5           | ✅    |
 | GM Featherless Open Models    | Acceso compatible con OpenAI a modelos de código abierto alojados via Featherless | Qwen, DeepSeek, CodeLlama, etc. | ✅ |
 | GM LiteLLM Passthrough        | Acepta cualquier cadena de modelo compatible con LiteLLM (por ejemplo, `openai/gpt-4o`) | litellm              | ✅    |
 | GM Gemini 2.5 Flash           | Gemini 2.5 Flash de Google accedido via google-genai SDK                         | gemini-2.5-flash           | ✅    |
