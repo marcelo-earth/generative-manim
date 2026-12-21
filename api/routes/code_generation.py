@@ -108,7 +108,7 @@ def generate_code():
         try:
             response = client.messages.create(
                 model=model,
-                max_tokens=1000,
+                max_tokens=16000,
                 system=general_system_prompt,
                 messages=messages,
             )
