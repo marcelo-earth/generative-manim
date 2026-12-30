@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  🎨 由 GPT-4o 驱动的生成式视频。概念验证。⚡️ <a href="https://discord.gg/SNdbPU2AMM">点击此处加入我们的 Discord 服务器！</a>
+  🎨 由 LLM 驱动的生成式视频。概念验证。⚡️ <a href="https://discord.gg/SNdbPU2AMM">点击此处加入我们的 Discord 服务器！</a>
 </p>
 
 <p align="center">

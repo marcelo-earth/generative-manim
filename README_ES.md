@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  🎨 Videos generativos con GPT-4o. Concepto. ⚡️ <a href="https://discord.gg/SNdbPU2AMM">¡Únete a nuestro servidor de Discord aquí!</a>
+  🎨 Videos generativos con LLM. Concepto. ⚡️ <a href="https://discord.gg/SNdbPU2AMM">¡Únete a nuestro servidor de Discord aquí!</a>
 </p>
 
 <p align="center">
