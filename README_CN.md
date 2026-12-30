@@ -27,7 +27,7 @@
     <img src="https://img.shields.io/static/v1?label=Platform&message=Animo&color=E11D48&logo=openai&style=flat" />
   </a>
   <a href="">
-    <img src="https://img.shields.io/static/v1?label=OpenAI%20API&message=GPT-4o&color=000000&logo=openai&style=flat" />
+    <img src="https://img.shields.io/static/v1?label=OpenAI%20API&message=GPT-6.1%20Terra&color=000000&logo=openai&style=flat" />
   </a>
   <a href="">
     <img src="https://img.shields.io/static/v1?label=Anthropic&message=Claude&color=000000&logo=anthropic&style=flat" />
@@ -43,9 +43,9 @@
 
 ## 🚀 概念
 
-**Generative Manim** (GM) 是一套工具，允许你利用 GPT-4 或 Claude 等 LLM（大语言模型），通过 Manim 制作视频。其理念是让任何人都能通过文本创作出精彩的动画 ✨。
+**Generative Manim** (GM) 是一套工具，允许你利用 GPT 或 Claude 等 LLM（大语言模型），通过 Manim 制作视频。其理念是让任何人都能通过文本创作出精彩的动画 ✨。
 
-它最初是一个 Web 应用原型，利用 [GPT-4](https://openai.com/research/gpt-4) 结合 [Manim](https://www.manim.community) 生成视频。该项目背后的想法是利用 LLM 在编程方面的强大能力、对人类语言的理解力以及 Manim 的动画功能，生成一种任何人都可以使用的视频创作工具。无论其编程或视频剪辑技能如何。
+它最初是一个 Web 应用原型，利用 OpenAI GPT 结合 [Manim](https://www.manim.community) 生成视频。该项目背后的想法是利用 LLM 在编程方面的强大能力、对人类语言的理解力以及 Manim 的动画功能，生成一种任何人都可以使用的视频创作工具。无论其编程或视频剪辑技能如何。
 
 - 🖐️ [Generative Manim 演示](https://generative-manim.vercel.app/): 查看 Generative Manim 的演示！
 - 🔬 [Generative Manim API](https://github.com/360macky/generative-manim/tree/main/api): 基于动画处理接口（API）进行构建。
@@ -98,7 +98,7 @@
 
 ## 🧠 训练流程
 
-我们正在训练**开源模型**来生成 Manim 代码，采用一个从 GPT-4o 蒸馏的三阶段流程:
+我们正在训练**开源模型**来生成 Manim 代码，采用一个从 GPT-6.1 Terra 蒸馏的三阶段流程:
 
 1. **SFT**（监督式微调）: 在 5,000 多对经过验证的 prompt 与 code 上进行训练。
 2. **DPO**（直接偏好优化）: 从渲染成功与失败的样本对中学习偏好。
