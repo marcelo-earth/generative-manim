@@ -17,7 +17,7 @@ All models use the same QLoRA recipe: **4-bit NF4, rank=32, alpha=64, target all
 ## Pipeline Overview
 
 ```
-Seeds (75) → GPT-4o Expansion (8K prompts) → Teacher Completions → Manim Validation
+Seeds (75) → GPT-6.1 Terra Expansion (8K prompts) → Teacher Completions → Manim Validation
                                                                          ↓
                                                                Validated Dataset (5K+)
                                                                          ↓
@@ -143,8 +143,8 @@ See [docs/training-dataset-format.md](../docs/training-dataset-format.md) for th
 
 | Item | Cost |
 |------|------|
-| Prompt generation (GPT-4o) | ~$3 |
-| Teacher completions (GPT-4o) | ~$20-25 |
+| Prompt generation (GPT-6.1 Terra) | Depends on usage |
+| Teacher completions (GPT-6.1 Terra) | Depends on usage |
 | Misc API calls | ~$5 |
 | Training compute (Kaggle T4) | $0 |
-| **Total** | **~$30-35** |
+| **Total** | **API usage plus ~$5** |
