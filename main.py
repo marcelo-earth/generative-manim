@@ -17,7 +17,7 @@ styl = f"""
 st.markdown(styl, unsafe_allow_html=True)
 
 st.title(":art: Generative Manim")
-st.write(":robot_face: Create beautiful and quick animations with GPT-4 and GPT-3.5 :sparkles:")
+st.write(":robot_face: Create beautiful and quick animations with GPT :sparkles:")
 
 st.write("## Hello! The new demo it's on [GM Demo](https://generative-manim.vercel.app) :rocket:")
 
