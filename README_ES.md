@@ -27,7 +27,7 @@
     <img src="https://img.shields.io/static/v1?label=Platform&message=Animo&color=E11D48&logo=openai&style=flat" />
   </a>
   <a href="">
-    <img src="https://img.shields.io/static/v1?label=OpenAI%20API&message=GPT-4o&color=000000&logo=openai&style=flat" />
+    <img src="https://img.shields.io/static/v1?label=OpenAI%20API&message=GPT-6.1%20Terra&color=000000&logo=openai&style=flat" />
   </a>
   <a href="">
     <img src="https://img.shields.io/static/v1?label=Anthropic&message=Claude&color=000000&logo=anthropic&style=flat" />
@@ -43,9 +43,9 @@
 
 ## 🚀 Concepto
 
-**Generative Manim** (GM) es un conjunto de herramientas que te permite crear videos con Manim usando LLMs (Modelos de Lenguaje de Gran Escala) como GPT-4 o Claude. La idea es permitir que cualquier persona pueda crear animaciones maravillosas a partir de texto ✨.
+**Generative Manim** (GM) es un conjunto de herramientas que te permite crear videos con Manim usando LLMs (Modelos de Lenguaje de Gran Escala) como GPT o Claude. La idea es permitir que cualquier persona pueda crear animaciones maravillosas a partir de texto ✨.
 
-Comenzó como un prototipo de una aplicación web que usa [GPT-4](https://openai.com/research/gpt-4) para generar videos con [Manim](https://www.manim.community). La idea detrás de este proyecto es aprovechar el poder de los LLMs en programación, la comprensión del lenguaje humano y las capacidades de animación de Manim para generar una herramienta que cualquier persona pueda usar para crear videos. Independientemente de sus habilidades de programación o edición de video.
+Comenzó como un prototipo de una aplicación web que usa OpenAI GPT para generar videos con [Manim](https://www.manim.community). La idea detrás de este proyecto es aprovechar el poder de los LLMs en programación, la comprensión del lenguaje humano y las capacidades de animación de Manim para generar una herramienta que cualquier persona pueda usar para crear videos. Independientemente de sus habilidades de programación o edición de video.
 
 - 🖐️ [Demo de Generative Manim](https://generative-manim.vercel.app/): ¡Prueba la demo de Generative Manim!
 - 🔬 [API de Generative Manim](https://github.com/360macky/generative-manim/tree/main/api): Construye sobre la Interfaz de Procesamiento de Animaciones, o API.
@@ -97,7 +97,7 @@ Si quieres sugerir un nuevo modelo, por favor abre un issue en el [repositorio](
 
 ## 🧠 Pipeline de Entrenamiento
 
-Estamos entrenando **modelos de código abierto** para generar código Manim usando un pipeline de 3 etapas que destila de GPT-4o:
+Estamos entrenando **modelos de código abierto** para generar código Manim usando un pipeline de 3 etapas que destila de GPT-6.1 Terra:
 
 1. **SFT** (Ajuste Fino Supervisado): Entrena en más de 5,000 pares prompt→código validados
 2. **DPO** (Optimización Directa de Preferencias): Aprende de pares de éxito/fallo de renderizado
