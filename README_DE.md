@@ -48,10 +48,10 @@
 Es begann als Prototyp einer Web-App, die OpenAI GPT verwendet, um Videos mit [Manim](https://www.manim.community) zu generieren. Die Idee hinter diesem Projekt ist es, die Stärke von LLMs in der Programmierung, das Verständnis menschlicher Sprache und die Animationsfähigkeiten von Manim zu nutzen, um ein Werkzeug zu schaffen, das jeder verwenden kann, um Videos zu erstellen. Unabhängig von seinen Programmier- oder Videobearbeitungskenntnissen.
 
 - 🖐️ [Generative Manim Demo](https://generative-manim.vercel.app/): Schau dir die Demo von Generative Manim an!
-- 🔬 [Generative Manim API](https://github.com/360macky/generative-manim/tree/main/api): Baue auf der Animation Processing Interface, oder API, auf.
+- 🔬 [Generative Manim API](https://github.com/marcelo-earth/generative-manim/tree/main/api): Baue auf der Animation Processing Interface, oder API, auf.
 - ☁️ [Cloud-Deployment-Leitfaden](./docs/cloud-deployment.md): Deploye die API auf Render oder einer anderen Docker-basierten Cloud-Plattform.
 - 🧑‍💻 [Generative Manim Entwickler](https://discord.gg/SNdbPU2AMM): Tritt unserem Discord-Server bei, lerne Neues, teile deine Kreationen und mehr!
-- 🍎 [Generative Manim Streamlit (Legacy)](https://github.com/360macky/generative-manim/tree/main/streamlit): Erste LLM-Erkundung von LLMs und Animation.
+- 🍎 [Generative Manim Streamlit (Legacy)](https://github.com/marcelo-earth/generative-manim/tree/main/streamlit): Erste LLM-Erkundung von LLMs und Animation.
 
 ## 💻 Modelle
 
@@ -93,7 +93,7 @@ Es begann als Prototyp einer Web-App, die OpenAI GPT verwendet, um Videos mit [M
 
 ### 📡 Neue Modelle
 
-Wenn du ein neues Modell vorschlagen möchtest, öffne bitte ein Issue im [Repository](https://github.com/360macky/generative-manim/issues) oder sprich mit uns auf unserem [Discord-Server](https://discord.gg/SNdbPU2AMM).
+Wenn du ein neues Modell vorschlagen möchtest, öffne bitte ein Issue im [Repository](https://github.com/marcelo-earth/generative-manim/issues) oder sprich mit uns auf unserem [Discord-Server](https://discord.gg/SNdbPU2AMM).
 
 ## 🧠 Trainings-Pipeline
 
@@ -180,4 +180,4 @@ Generative Manim ist ein Open-Source-Projekt.
 
 Wenn du Autor einer neuen Funktion sein, einen Bug beheben oder etwas Neues beitragen möchtest.
 
-Forke das Repository und nimm Änderungen nach Belieben vor. [Pull Requests](https://github.com/360macky/generative-manim/pulls) sind herzlich willkommen. Denke daran, dass du auch unserem [Discord-Server](https://discord.gg/SNdbPU2AMM) beitreten kannst, um neue Funktionen, Bugs oder andere Themen zu besprechen.
+Forke das Repository und nimm Änderungen nach Belieben vor. [Pull Requests](https://github.com/marcelo-earth/generative-manim/pulls) sind herzlich willkommen. Denke daran, dass du auch unserem [Discord-Server](https://discord.gg/SNdbPU2AMM) beitreten kannst, um neue Funktionen, Bugs oder andere Themen zu besprechen.
