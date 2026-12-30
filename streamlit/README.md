@@ -4,7 +4,7 @@
 
 ## Legacy Documentation
 
-Generative Manim is built with [Streamlit](https://streamlit.io). It uses [OpenAI API](https://platform.openai.com/docs/api-reference/introduction) to make requests to GPT-4 and GPT-3.5-turbo.
+Generative Manim is built with [Streamlit](https://streamlit.io). It uses [OpenAI API](https://platform.openai.com/docs/api-reference/introduction) to make requests to GPT models.
 
 ![Blueprint](./src/pages/blueprint.png)
 
