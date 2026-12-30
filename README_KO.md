@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  🎨 GPT-4o 기반 생성형 비디오. 개념 증명. ⚡️ <a href="https://discord.gg/SNdbPU2AMM">Discord 서버에 참여하세요!</a>
+  🎨 LLM 기반 생성형 비디오. 개념 증명. ⚡️ <a href="https://discord.gg/SNdbPU2AMM">Discord 서버에 참여하세요!</a>
 </p>
 
 <p align="center">
