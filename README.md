@@ -186,6 +186,7 @@ Thank you to everyone who has contributed to Generative Manim!
 | [@Wing900](https://github.com/Wing900) | Add Chinese README translation |
 | [@Puiching-Memory](https://github.com/Puiching-Memory) | Formatter, config, and tooling improvements |
 | [@RheagalFire](https://github.com/RheagalFire) | Add LiteLLM as AI gateway engine and streaming/edge case tests |
+| [@bcelen](https://github.com/bcelen) | Fix Anthropic requests failing on the deprecated `temperature` parameter |
 
 ## 🤲 Contributing
 
