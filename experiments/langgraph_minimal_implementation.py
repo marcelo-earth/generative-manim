@@ -43,7 +43,7 @@ import os
 
 # Initial configuration
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
-llm = ChatOpenAI(temperature=0, model="gpt-4-0125-preview", openai_api_key=OPENAI_API_KEY)
+llm = ChatOpenAI(model="gpt-6.1-terra", openai_api_key=OPENAI_API_KEY)
 
 # Message template for the LLM
 code_gen_prompt = ChatPromptTemplate.from_messages(
