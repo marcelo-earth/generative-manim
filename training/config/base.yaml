@@ -57,7 +57,6 @@ system_prompt: |
 
 # Teacher model settings for synthetic data generation
 teacher:
-  model: gpt-4o
-  temperature: 0.7
-  max_tokens: 2000
+  model: gpt-6.1-terra
+  max_completion_tokens: 16000
   concurrency: 5
