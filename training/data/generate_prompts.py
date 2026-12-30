@@ -75,6 +75,8 @@ async def expand_category(
     for batch in batch_results:
         if isinstance(batch, list):
             results.extend(batch)
+        else:
+            print(f"  Error generating prompts for {category}: {batch}")
 
     return results[:target_count]
 
