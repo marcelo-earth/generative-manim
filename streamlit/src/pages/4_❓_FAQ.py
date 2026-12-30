@@ -28,15 +28,11 @@ st.write("## What is Manim?")
 
 st.write("Manim is a Python library for creating mathematical animations. It's open source. The version used in this Streamlit app is Manim Community, a fork of the original Manim library.")
 
-st.write("## What is GPT-3.5?")
+st.write("## What is GPT?")
 
-st.write("GPT-3.5 is the latest stable API-available version of OpenAI's GPT model. It's a language model behind ChatGPT.")
-
-st.write("## What is GPT-4?")
-
-st.write("GPT-4 is the latest (but unstable and limited) version of OpenAI's GPT model. GPT-4 excels at tasks that require advanced reasoning, complex instruction understanding, and more creativity.")
+st.write("GPT is OpenAI's family of language models.")
 
 st.write("## What is the purpose of this app?")
 
-st.write("The purpose is to show how GPT-4 and GPT-3.5 can be used to export Manim code from a prompt. The design, which is simple, could be used to empower video editors, or apps in general.")
+st.write("The purpose is to show how GPT models can be used to export Manim code from a prompt. The design, which is simple, could be used to empower video editors, or apps in general.")
 
