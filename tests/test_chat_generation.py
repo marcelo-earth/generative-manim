@@ -81,11 +81,11 @@ class TestChatGenerationEngineValidation:
         with mock.patch("openai.OpenAI") as mock_openai:
             mock_stream = mock.MagicMock()
             mock_stream.__iter__ = mock.Mock(return_value=iter([]))
-            mock_openai.return_value.chat.completions.create.return_value = mock_stream
+            mock_openai.return_value.responses.create.return_value = mock_stream
             resp = client.post("/v1/chat/generation", json={
                 "prompt": "draw a circle",
                 "engine": "openai",
-                "model": "o1-mini",
+                "model": "gpt-6.1-terra",
             })
         assert resp.status_code == 200
 
@@ -152,7 +152,7 @@ class TestChatGenerationModelDefaults:
     def test_gpt_6_astra_passes_validation(self, client, monkeypatch):
         monkeypatch.setenv("OPENAI_API_KEY", "test-key")
         with mock.patch("openai.OpenAI") as mock_openai:
-            mock_openai.return_value.chat.completions.create.return_value = iter([])
+            mock_openai.return_value.responses.create.return_value = iter([])
             resp = client.post("/v1/chat/generation", json={
                 "prompt": "draw a circle",
                 "engine": "openai",
@@ -160,18 +160,18 @@ class TestChatGenerationModelDefaults:
             })
         assert resp.status_code == 200
 
-    def test_openai_default_model_is_gpt_5_6_terra(self, client, monkeypatch):
+    def test_openai_default_model_is_gpt_6_1_terra(self, client, monkeypatch):
         monkeypatch.setenv("OPENAI_API_KEY", "test-key")
         captured = {}
         with mock.patch("openai.OpenAI") as mock_openai:
             def capture(**kwargs):
                 captured.update(kwargs)
                 return iter([])
-            mock_openai.return_value.chat.completions.create.side_effect = capture
+            mock_openai.return_value.responses.create.side_effect = capture
             client.post("/v1/chat/generation", json={"prompt": "test", "engine": "openai"})
-        assert captured.get("model") == "gpt-5.6-terra"
+        assert captured.get("model") == "gpt-6.1-terra"
 
-    def test_anthropic_default_model_is_claude_sonnet_5(self, client, monkeypatch):
+    def test_anthropic_default_model_is_claude_sonnet_5_5(self, client, monkeypatch):
         monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
         captured = {}
         with mock.patch("anthropic.Anthropic") as mock_anthropic:
@@ -180,7 +180,7 @@ class TestChatGenerationModelDefaults:
                 return iter([])
             mock_anthropic.return_value.messages.create.side_effect = capture
             client.post("/v1/chat/generation", json={"prompt": "test", "engine": "anthropic"})
-        assert captured.get("model") == "claude-sonnet-5"
+        assert captured.get("model") == "claude-sonnet-5-5"
 
     def test_moonshot_default_model_is_kimi_k3(self, client, monkeypatch):
         monkeypatch.setenv("MOONSHOT_API_KEY", "test-key")
@@ -202,12 +202,12 @@ class TestChatGenerationPromptMessages:
             def capture(**kwargs):
                 captured.update(kwargs)
                 return iter([])
-            mock_openai.return_value.chat.completions.create.side_effect = capture
+            mock_openai.return_value.responses.create.side_effect = capture
             client.post("/v1/chat/generation", json={
                 "prompt": "draw a blue circle",
                 "engine": "openai",
             })
-        messages = captured.get("messages", [])
+        messages = captured.get("input", [])
         user_messages = [m for m in messages if m.get("role") == "user"]
         assert any("blue circle" in str(m.get("content", "")) for m in user_messages)
 
@@ -215,3 +215,78 @@ class TestChatGenerationPromptMessages:
         resp = client.post("/v1/chat/generation",
                            content_type="application/json", data="")
         assert resp.status_code == 400
+
+
+class TestOpenAIPreviewLoop:
+    def test_preview_result_is_sent_back(self, client, monkeypatch):
+        monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+        call = mock.MagicMock()
+        call.type = "function_call"
+        call.name = "get_preview"
+        call.call_id = "call_1"
+        call.arguments = '{"code": "x", "class_name": "GenScene"}'
+        call.model_dump.return_value = {"type": "function_call", "call_id": "call_1"}
+        first = mock.MagicMock(type="response.completed")
+        first.response.output = [call]
+        second = mock.MagicMock(type="response.output_text.delta", delta="done")
+        requests = []
+        streams = iter([[first], [second]])
+
+        def capture(**kwargs):
+            requests.append(kwargs)
+            return iter(next(streams))
+
+        preview = '{"message": "ok", "images": [{"base64": "aGk="}]}'
+        with mock.patch("openai.OpenAI") as mock_openai, mock.patch(
+            "api.routes.chat_generation._generate_manim_preview", return_value=preview
+        ):
+            mock_openai.return_value.responses.create.side_effect = capture
+            resp = client.post("/v1/chat/generation", json={"prompt": "draw", "engine": "openai"})
+            body = resp.get_data(as_text=True)
+
+        assert "done" in body
+        assert requests[0]["store"] is False
+        items = requests[1]["input"]
+        assert {"type": "function_call_output", "call_id": "call_1", "output": "ok"} in items
+        assert items[-1]["content"][-1]["type"] == "input_image"
+
+
+class TestAnthropicPreviewLoop:
+    def test_thinking_and_tool_input_are_sent_back(self, client, monkeypatch):
+        from types import SimpleNamespace as NS
+
+        monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+
+        def start(**block):
+            return NS(type="content_block_start", content_block=NS(**block))
+
+        def delta(**fields):
+            return NS(type="content_block_delta", delta=NS(**fields))
+
+        first = [
+            start(type="thinking"),
+            delta(type="thinking_delta", thinking="hmm"),
+            delta(type="signature_delta", signature="sig"),
+            NS(type="content_block_stop"),
+            start(type="tool_use", id="tool_1"),
+            delta(type="input_json_delta", partial_json='{"code": "x", "class_name": "GenScene"}'),
+            NS(type="content_block_stop"),
+            NS(type="message_stop"),
+        ]
+        requests = []
+        streams = iter([first, [NS(type="message_stop")]])
+
+        def capture(**kwargs):
+            requests.append(kwargs)
+            return iter(next(streams))
+
+        preview = '{"images": [{"base64": "aGk="}]}'
+        with mock.patch("anthropic.Anthropic") as mock_anthropic, mock.patch(
+            "api.routes.chat_generation._generate_manim_preview", return_value=preview
+        ):
+            mock_anthropic.return_value.messages.create.side_effect = capture
+            client.post("/v1/chat/generation", json={"prompt": "draw", "engine": "anthropic"}).get_data()
+
+        blocks = requests[1]["messages"][1]["content"]
+        assert blocks[0] == {"type": "thinking", "thinking": "hmm", "signature": "sig"}
+        assert blocks[1]["input"] == {"code": "x", "class_name": "GenScene"}

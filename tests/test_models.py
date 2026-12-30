@@ -48,10 +48,10 @@ class TestModelsEndpoint:
         model_ids = [model["id"] for model in openai["models"]]
         assert {"gpt-6-astra", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna"} <= set(model_ids)
 
-    def test_anthropic_default_is_claude_sonnet_5(self, client):
+    def test_anthropic_default_is_claude_sonnet_5_5(self, client):
         data = client.get("/v1/models").get_json()
         anthropic = next(e for e in data["engines"] if e["engine"] == "anthropic")
-        assert anthropic["default"] == "claude-sonnet-5"
+        assert anthropic["default"] == "claude-sonnet-5-5"
 
     def test_anthropic_models_include_claude_5_and_4(self, client):
         data = client.get("/v1/models").get_json()

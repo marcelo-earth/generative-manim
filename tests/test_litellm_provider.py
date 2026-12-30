@@ -116,7 +116,7 @@ class TestCodeGenerationLiteLLM:
             "engine": "litellm",
         })
         call_kwargs = _fake_litellm.completion.call_args[1]
-        assert call_kwargs["model"] == "openai/gpt-4o"
+        assert call_kwargs["model"] == "openai/gpt-6.1-terra"
 
     def test_api_key_from_env(self, client, monkeypatch):
         monkeypatch.setenv("LITELLM_API_KEY", "sk-test-key")
