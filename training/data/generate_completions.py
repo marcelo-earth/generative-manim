@@ -1,4 +1,4 @@
-"""Generate Manim code completions from teacher model (GPT-4o) for each prompt."""
+"""Generate Manim code completions from teacher model (GPT-6.1 Terra) for each prompt."""
 
 import argparse
 import asyncio
@@ -18,7 +18,7 @@ async def generate_completion(
     client: AsyncOpenAI,
     prompt: str,
     category: str,
-    model: str = "gpt-4o",
+    model: str = "gpt-6.1-terra",
     semaphore: asyncio.Semaphore | None = None,
 ) -> dict | None:
     """Generate a single Manim code completion."""
@@ -27,8 +27,7 @@ async def generate_completion(
         try:
             response = await client.chat.completions.create(
                 model=model,
-                temperature=0.2,
-                max_tokens=2000,
+                max_completion_tokens=16000,
                 messages=[
                     {"role": "system", "content": SYSTEM_PROMPT},
                     {"role": "user", "content": prompt},
@@ -49,7 +48,7 @@ async def generate_completion(
 async def generate_all_completions(
     input_path: str | Path = DEFAULT_INPUT,
     output_path: str | Path = DEFAULT_OUTPUT,
-    model: str = "gpt-4o",
+    model: str = "gpt-6.1-terra",
     concurrency: int = 5,
     resume: bool = True,
     limit: int | None = None,
@@ -110,7 +109,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate teacher completions")
     parser.add_argument("--input", type=str, default=str(DEFAULT_INPUT))
     parser.add_argument("--output", type=str, default=str(DEFAULT_OUTPUT))
-    parser.add_argument("--model", type=str, default="gpt-4o")
+    parser.add_argument("--model", type=str, default="gpt-6.1-terra")
     parser.add_argument("--concurrency", type=int, default=5)
     parser.add_argument("--no-resume", action="store_true")
     parser.add_argument("--limit", type=int, default=None,
