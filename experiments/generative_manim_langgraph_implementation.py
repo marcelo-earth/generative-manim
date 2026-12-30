@@ -65,8 +65,8 @@ import anthropic
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
 anthropic.api_key = os.getenv('ANTHROPIC_API_KEY')
 
-expt_llm = "gpt-4-0125-preview"
-llm = ChatOpenAI(temperature=0, model=expt_llm, openai_api_key=OPENAI_API_KEY)
+expt_llm = "gpt-6.1-terra"
+llm = ChatOpenAI(model=expt_llm, openai_api_key=OPENAI_API_KEY)
 code_gen_chain = code_gen_prompt | llm.with_structured_output(code)
 
 question = "Draw three red circles"
@@ -100,7 +100,7 @@ class code(BaseModel):
 
 # LLM
 # expt_llm = "claude-3-haiku-20240307"
-expt_llm = "claude-3-opus-20240229"
+expt_llm = "claude-sonnet-5-5"
 llm = ChatAnthropic(
     model=expt_llm,
     default_headers={"anthropic-beta": "tools-2024-04-04"},
