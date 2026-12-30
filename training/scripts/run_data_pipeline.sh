@@ -6,7 +6,7 @@ echo "=== Generative Manim Data Pipeline ==="
 cd "$(dirname "$0")/.."
 
 echo ""
-echo "Step 1: Generate prompts (GPT-4o expansion)"
+echo "Step 1: Generate prompts (GPT-6.1 Terra expansion)"
 python -m data.generate_prompts "$@"
 
 echo ""

@@ -27,7 +27,7 @@
     <img src="https://img.shields.io/static/v1?label=Platform&message=Animo&color=E11D48&logo=openai&style=flat" />
   </a>
   <a href="">
-    <img src="https://img.shields.io/static/v1?label=OpenAI%20API&message=GPT-4o&color=000000&logo=openai&style=flat" />
+    <img src="https://img.shields.io/static/v1?label=OpenAI%20API&message=GPT-6.1%20Terra&color=000000&logo=openai&style=flat" />
   </a>
   <a href="">
     <img src="https://img.shields.io/static/v1?label=Anthropic&message=Claude&color=000000&logo=anthropic&style=flat" />
@@ -43,15 +43,15 @@
 
 ## 🚀 개념
 
-**Generative Manim** (GM)은 GPT-4나 Claude와 같은 LLM(대형 언어 모델)을 사용하여 Manim으로 비디오를 만들 수 있는 도구 모음입니다. 누구나 텍스트에서 멋진 애니메이션을 만들 수 있도록 하는 것이 목표입니다 ✨.
+**Generative Manim** (GM)은 GPT나 Claude와 같은 LLM(대형 언어 모델)을 사용하여 Manim으로 비디오를 만들 수 있는 도구 모음입니다. 누구나 텍스트에서 멋진 애니메이션을 만들 수 있도록 하는 것이 목표입니다 ✨.
 
-[GPT-4](https://openai.com/research/gpt-4)를 사용하여 [Manim](https://www.manim.community)으로 비디오를 생성하는 웹 앱 프로토타입으로 시작되었습니다. 이 프로젝트의 아이디어는 프로그래밍에서 LLM의 힘, 인간 언어에 대한 이해, 그리고 Manim의 애니메이션 기능을 활용하여 누구나 비디오를 만들 수 있는 도구를 생성하는 것입니다. 프로그래밍이나 영상 편집 기술에 상관없이.
+OpenAI GPT를 사용하여 [Manim](https://www.manim.community)으로 비디오를 생성하는 웹 앱 프로토타입으로 시작되었습니다. 이 프로젝트의 아이디어는 프로그래밍에서 LLM의 힘, 인간 언어에 대한 이해, 그리고 Manim의 애니메이션 기능을 활용하여 누구나 비디오를 만들 수 있는 도구를 생성하는 것입니다. 프로그래밍이나 영상 편집 기술에 상관없이.
 
 - 🖐️ [Generative Manim 데모](https://generative-manim.vercel.app/): Generative Manim 데모를 확인해보세요!
-- 🔬 [Generative Manim API](https://github.com/360macky/generative-manim/tree/main/api): 애니메이션 처리 인터페이스(API)를 기반으로 구축하세요.
+- 🔬 [Generative Manim API](https://github.com/marcelo-earth/generative-manim/tree/main/api): 애니메이션 처리 인터페이스(API)를 기반으로 구축하세요.
 - ☁️ [클라우드 배포 가이드](./docs/cloud-deployment.md): Render 또는 다른 Docker 기반 클라우드 플랫폼에 API를 배포하세요.
 - 🧑‍💻 [Generative Manim 개발자](https://discord.gg/SNdbPU2AMM): Discord 서버에 참여하여 새로운 것을 배우고, 창작물을 공유하세요!
-- 🍎 [Generative Manim Streamlit (레거시)](https://github.com/360macky/generative-manim/tree/main/streamlit): LLM과 애니메이션의 첫 번째 탐구.
+- 🍎 [Generative Manim Streamlit (레거시)](https://github.com/marcelo-earth/generative-manim/tree/main/streamlit): LLM과 애니메이션의 첫 번째 탐구.
 
 ## 💻 모델
 
@@ -93,11 +93,11 @@
 
 ### 📡 새로운 모델
 
-새로운 모델을 제안하고 싶다면, [저장소](https://github.com/360macky/generative-manim/issues)에 이슈를 열거나 [Discord 서버](https://discord.gg/SNdbPU2AMM)에서 대화해주세요.
+새로운 모델을 제안하고 싶다면, [저장소](https://github.com/marcelo-earth/generative-manim/issues)에 이슈를 열거나 [Discord 서버](https://discord.gg/SNdbPU2AMM)에서 대화해주세요.
 
 ## 🧠 훈련 파이프라인
 
-GPT-4o에서 증류하는 3단계 파이프라인을 사용하여 Manim 코드를 생성하는 **오픈소스 모델**을 훈련하고 있습니다:
+GPT-6.1 Terra에서 증류하는 3단계 파이프라인을 사용하여 Manim 코드를 생성하는 **오픈소스 모델**을 훈련하고 있습니다:
 
 1. **SFT** (지도 파인튜닝): 5,000개 이상의 검증된 프롬프트→코드 쌍으로 훈련
 2. **DPO** (직접 선호도 최적화): 렌더링 성공/실패 쌍에서 학습
@@ -180,4 +180,4 @@ Generative Manim은 오픈소스 프로젝트입니다.
 
 새로운 기능의 저자가 되거나, 버그를 수정하거나, 새로운 것을 기여하고 싶다면.
 
-저장소를 포크하고 원하는 대로 변경하세요. [Pull requests](https://github.com/360macky/generative-manim/pulls)는 환영합니다. [Discord 서버](https://discord.gg/SNdbPU2AMM)에 참여하여 새로운 기능, 버그 또는 다른 주제에 대해 논의할 수도 있습니다.
+저장소를 포크하고 원하는 대로 변경하세요. [Pull requests](https://github.com/marcelo-earth/generative-manim/pulls)는 환영합니다. [Discord 서버](https://discord.gg/SNdbPU2AMM)에 참여하여 새로운 기능, 버그 또는 다른 주제에 대해 논의할 수도 있습니다.

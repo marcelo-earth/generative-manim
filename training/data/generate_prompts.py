@@ -1,4 +1,4 @@
-"""Use GPT-4o to expand seed prompts into ~8K diverse Manim prompts."""
+"""Use GPT-6.1 Terra to expand seed prompts into ~8K diverse Manim prompts."""
 
 import argparse
 import asyncio
@@ -30,7 +30,7 @@ async def expand_category(
     category: str,
     seeds: list[str],
     target_count: int = 530,
-    model: str = "gpt-4o",
+    model: str = "gpt-6.1-terra",
     semaphore: asyncio.Semaphore | None = None,
 ) -> list[dict]:
     """Expand a single category from seeds to target_count prompts."""
@@ -46,8 +46,7 @@ async def expand_category(
         async with sem:
             response = await client.chat.completions.create(
                 model=model,
-                temperature=0.9,
-                max_tokens=4000,
+                max_completion_tokens=16000,
                 messages=[
                     {"role": "system", "content": EXPANSION_SYSTEM_PROMPT},
                     {
@@ -76,6 +75,8 @@ async def expand_category(
     for batch in batch_results:
         if isinstance(batch, list):
             results.extend(batch)
+        else:
+            print(f"  Error generating prompts for {category}: {batch}")
 
     return results[:target_count]
 
@@ -83,7 +84,7 @@ async def expand_category(
 async def generate_all_prompts(
     output_path: str | Path = DEFAULT_OUTPUT,
     target_per_category: int = 530,
-    model: str = "gpt-4o",
+    model: str = "gpt-6.1-terra",
     concurrency: int = 5,
     resume: bool = True,
 ):
@@ -144,7 +145,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate Manim prompts")
     parser.add_argument("--output", type=str, default=str(DEFAULT_OUTPUT))
     parser.add_argument("--target-per-category", type=int, default=530)
-    parser.add_argument("--model", type=str, default="gpt-4o")
+    parser.add_argument("--model", type=str, default="gpt-6.1-terra")
     parser.add_argument("--concurrency", type=int, default=5)
     parser.add_argument("--no-resume", action="store_true")
     args = parser.parse_args()

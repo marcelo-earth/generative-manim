@@ -27,7 +27,7 @@
     <img src="https://img.shields.io/static/v1?label=Platform&message=Animo&color=E11D48&logo=openai&style=flat" />
   </a>
   <a href="">
-    <img src="https://img.shields.io/static/v1?label=OpenAI%20API&message=GPT-4o&color=000000&logo=openai&style=flat" />
+    <img src="https://img.shields.io/static/v1?label=OpenAI%20API&message=GPT-6.1%20Terra&color=000000&logo=openai&style=flat" />
   </a>
   <a href="">
     <img src="https://img.shields.io/static/v1?label=Anthropic&message=Claude&color=000000&logo=anthropic&style=flat" />
@@ -43,15 +43,15 @@
 
 ## 🚀 Concepto
 
-**Generative Manim** (GM) es un conjunto de herramientas que te permite crear videos con Manim usando LLMs (Modelos de Lenguaje de Gran Escala) como GPT-4 o Claude. La idea es permitir que cualquier persona pueda crear animaciones maravillosas a partir de texto ✨.
+**Generative Manim** (GM) es un conjunto de herramientas que te permite crear videos con Manim usando LLMs (Modelos de Lenguaje de Gran Escala) como GPT o Claude. La idea es permitir que cualquier persona pueda crear animaciones maravillosas a partir de texto ✨.
 
-Comenzó como un prototipo de una aplicación web que usa [GPT-4](https://openai.com/research/gpt-4) para generar videos con [Manim](https://www.manim.community). La idea detrás de este proyecto es aprovechar el poder de los LLMs en programación, la comprensión del lenguaje humano y las capacidades de animación de Manim para generar una herramienta que cualquier persona pueda usar para crear videos. Independientemente de sus habilidades de programación o edición de video.
+Comenzó como un prototipo de una aplicación web que usa OpenAI GPT para generar videos con [Manim](https://www.manim.community). La idea detrás de este proyecto es aprovechar el poder de los LLMs en programación, la comprensión del lenguaje humano y las capacidades de animación de Manim para generar una herramienta que cualquier persona pueda usar para crear videos. Independientemente de sus habilidades de programación o edición de video.
 
 - 🖐️ [Demo de Generative Manim](https://generative-manim.vercel.app/): ¡Prueba la demo de Generative Manim!
-- 🔬 [API de Generative Manim](https://github.com/360macky/generative-manim/tree/main/api): Construye sobre la Interfaz de Procesamiento de Animaciones, o API.
+- 🔬 [API de Generative Manim](https://github.com/marcelo-earth/generative-manim/tree/main/api): Construye sobre la Interfaz de Procesamiento de Animaciones, o API.
 - ☁️ [Guía de Despliegue en la Nube](./docs/cloud-deployment.md): Despliega la API en Render u otra plataforma cloud basada en Docker.
 - 🧑‍💻 [Desarrolladores de Generative Manim](https://discord.gg/SNdbPU2AMM): ¡Únete a nuestro servidor de Discord, aprende cosas nuevas, comparte tus creaciones y más!
-- 🍎 [Generative Manim Streamlit (Legado)](https://github.com/360macky/generative-manim/tree/main/streamlit): Primera exploración de LLMs y Animación.
+- 🍎 [Generative Manim Streamlit (Legado)](https://github.com/marcelo-earth/generative-manim/tree/main/streamlit): Primera exploración de LLMs y Animación.
 
 ## 💻 Modelos
 
@@ -93,11 +93,11 @@ Los **modelos** son el núcleo de Generative Manim. Un modelo es una forma de co
 
 ### 📡 Nuevos Modelos
 
-Si quieres sugerir un nuevo modelo, por favor abre un issue en el [repositorio](https://github.com/360macky/generative-manim/issues) o habla con nosotros en nuestro [servidor de Discord](https://discord.gg/SNdbPU2AMM).
+Si quieres sugerir un nuevo modelo, por favor abre un issue en el [repositorio](https://github.com/marcelo-earth/generative-manim/issues) o habla con nosotros en nuestro [servidor de Discord](https://discord.gg/SNdbPU2AMM).
 
 ## 🧠 Pipeline de Entrenamiento
 
-Estamos entrenando **modelos de código abierto** para generar código Manim usando un pipeline de 3 etapas que destila de GPT-4o:
+Estamos entrenando **modelos de código abierto** para generar código Manim usando un pipeline de 3 etapas que destila de GPT-6.1 Terra:
 
 1. **SFT** (Ajuste Fino Supervisado): Entrena en más de 5,000 pares prompt→código validados
 2. **DPO** (Optimización Directa de Preferencias): Aprende de pares de éxito/fallo de renderizado
@@ -180,4 +180,4 @@ Generative Manim es un proyecto de código abierto.
 
 Si quieres ser el autor de una nueva funcionalidad, corregir un bug o contribuir con algo nuevo.
 
-Haz un fork del repositorio y realiza los cambios que desees. Las [Pull requests](https://github.com/360macky/generative-manim/pulls) son bienvenidas. Recuerda que también puedes unirte a nuestro [servidor de Discord](https://discord.gg/SNdbPU2AMM) para discutir nuevas funcionalidades, bugs o cualquier otro tema.
+Haz un fork del repositorio y realiza los cambios que desees. Las [Pull requests](https://github.com/marcelo-earth/generative-manim/pulls) son bienvenidas. Recuerda que también puedes unirte a nuestro [servidor de Discord](https://discord.gg/SNdbPU2AMM) para discutir nuevas funcionalidades, bugs o cualquier otro tema.

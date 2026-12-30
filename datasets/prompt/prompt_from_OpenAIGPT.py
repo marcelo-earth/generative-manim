@@ -1,5 +1,5 @@
 """
-This file is designed to invoke OpenAI GPT-4
+This file is designed to invoke OpenAI GPT-6.1 Terra
 to generate possible prompt words for specifying manim code.
 """
 
@@ -9,8 +9,8 @@ from openai import OpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
-# Define the GPT-4 model endpoint
-llm = ChatOpenAI(model="gpt-4", openai_api_key=os.environ["OPENAI_API_KEY"])
+# Define the GPT-6.1 Terra model endpoint
+llm = ChatOpenAI(model="gpt-6.1-terra", openai_api_key=os.environ["OPENAI_API_KEY"])
 
 # input and output
 chain = ChatPromptTemplate.from_messages(

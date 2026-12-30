@@ -27,7 +27,7 @@
     <img src="https://img.shields.io/static/v1?label=Platform&message=Animo&color=E11D48&logo=openai&style=flat" />
   </a>
   <a href="">
-    <img src="https://img.shields.io/static/v1?label=OpenAI%20API&message=GPT-4o&color=000000&logo=openai&style=flat" />
+    <img src="https://img.shields.io/static/v1?label=OpenAI%20API&message=GPT-6.1%20Terra&color=000000&logo=openai&style=flat" />
   </a>
   <a href="">
     <img src="https://img.shields.io/static/v1?label=Anthropic&message=Claude&color=000000&logo=anthropic&style=flat" />
@@ -43,15 +43,15 @@
 
 ## 🚀 Concept
 
-**Generative Manim** (GM) is a suite of tools that allows you to create videos with Manim using LLMs (Large Language Models) like GPT-4 or Claude. The idea is to enable anyone to create wonderful animations from text ✨.
+**Generative Manim** (GM) is a suite of tools that allows you to create videos with Manim using LLMs (Large Language Models) like GPT or Claude. The idea is to enable anyone to create wonderful animations from text ✨.
 
-It began as a prototype of a web app that uses [GPT-4](https://openai.com/research/gpt-4) to generate videos with [Manim](https://www.manim.community). The idea behind this project is taking advantage of the power of LLMs in programming, the understanding of human language and the animation capabilities of Manim to generate a tool that could be used by anyone to create videos. Regardless of their programming or video editing skills.
+It began as a prototype of a web app that uses OpenAI GPT to generate videos with [Manim](https://www.manim.community). The idea behind this project is taking advantage of the power of LLMs in programming, the understanding of human language and the animation capabilities of Manim to generate a tool that could be used by anyone to create videos. Regardless of their programming or video editing skills.
 
 - 🖐️ [Generative Manim Demo](https://generative-manim.vercel.app/): Check out the demo of Generative Manim!
-- 🔬 [Generative Manim API](https://github.com/360macky/generative-manim/tree/main/api): Build over the Animation Processing Interface, or API.
+- 🔬 [Generative Manim API](https://github.com/marcelo-earth/generative-manim/tree/main/api): Build over the Animation Processing Interface, or API.
 - ☁️ [Cloud Deployment Guide](./docs/cloud-deployment.md): Deploy the API on Render or another Docker-based cloud platform.
 - 🧑‍💻 [Generative Manim Developers](https://discord.gg/SNdbPU2AMM): Join our Discord server, learn new things, share your creations and more!
-- 🍎 [Generative Manim Streamlit (Legacy)](https://github.com/360macky/generative-manim/tree/main/streamlit): First LLM exploration of LLMs and Animation.
+- 🍎 [Generative Manim Streamlit (Legacy)](https://github.com/marcelo-earth/generative-manim/tree/main/streamlit): First LLM exploration of LLMs and Animation.
 - 🧩 [Manim Awesome Skills](https://github.com/marcelo-earth/manim-awesome-skills): A curated collection of Manim skills and snippets.
 
 ## 🎬 Animo
@@ -108,11 +108,11 @@ See what's new in each release on the [Animo changelog](https://animo.video/chan
 
 ### 📡 New Models
 
-If you want to suggest a new model, please open an issue in the [repository](https://github.com/360macky/generative-manim/issues) or talk with us in our [Discord server](https://discord.gg/SNdbPU2AMM).
+If you want to suggest a new model, please open an issue in the [repository](https://github.com/marcelo-earth/generative-manim/issues) or talk with us in our [Discord server](https://discord.gg/SNdbPU2AMM).
 
 ## 🧠 Training Pipeline
 
-We're training **open-source models** to generate Manim code using a 3-stage pipeline that distills from GPT-4o:
+We're training **open-source models** to generate Manim code using a 3-stage pipeline that distills from GPT-6.1 Terra:
 
 1. **SFT** (Supervised Fine-Tuning): Train on 5,000+ validated prompt→code pairs
 2. **DPO** (Direct Preference Optimization): Learn from render success/failure pairs
@@ -198,4 +198,4 @@ Generative Manim is an open source project.
 
 If you want to be the author of a new feature, fix a bug or contribute with something new.
 
-Fork the repository and make changes as you like. [Pull requests](https://github.com/360macky/generative-manim/pulls) are warmly welcome. Remember you can also join our [Discord server](https://discord.gg/SNdbPU2AMM) to discuss new features, bugs or any other topic.
+Fork the repository and make changes as you like. [Pull requests](https://github.com/marcelo-earth/generative-manim/pulls) are warmly welcome. Remember you can also join our [Discord server](https://discord.gg/SNdbPU2AMM) to discuss new features, bugs or any other topic.

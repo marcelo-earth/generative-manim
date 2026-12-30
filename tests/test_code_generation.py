@@ -78,9 +78,9 @@ class TestCodeGenerationOpenAI:
             client.post("/v1/code/generation", json={
                 "prompt": "test",
                 "engine": "openai",
-                "model": "gpt-4-turbo",
+                "model": "gpt-6.2-sol",
             })
-        assert captured.get("model") == "gpt-4-turbo"
+        assert captured.get("model") == "gpt-6.2-sol"
 
     def test_api_error_returns_500(self, client, monkeypatch):
         monkeypatch.setenv("OPENAI_API_KEY", "test-key")

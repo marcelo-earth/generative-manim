@@ -76,7 +76,7 @@ class TestCodeGenerationLiteLLM:
         resp = client.post("/v1/code/generation", json={
             "prompt": "Create a blue circle",
             "engine": "litellm",
-            "model": "openai/gpt-4o",
+            "model": "openai/gpt-6.1-terra",
         })
         assert resp.status_code == 200
         data = resp.get_json()
@@ -245,7 +245,7 @@ class TestChatGenerationLiteLLMEngine:
         resp = client.post("/v1/chat/generation", json={
             "prompt": "Create a circle animation",
             "engine": "litellm",
-            "model": "openai/gpt-4o",
+            "model": "openai/gpt-6.1-terra",
         })
         assert resp.status_code == 200
 
@@ -261,7 +261,7 @@ class TestChatGenerationLiteLLMEngine:
         resp = client.post("/v1/chat/generation", json={
             "prompt": "test",
             "engine": "litellm",
-            "model": "openai/gpt-4o",
+            "model": "openai/gpt-6.1-terra",
         })
         assert resp.status_code == 200
         assert "Hello world" in resp.get_data(as_text=True)
@@ -280,7 +280,7 @@ class TestChatGenerationLiteLLMEngine:
         resp = client.post("/v1/chat/generation", json={
             "prompt": "test",
             "engine": "litellm",
-            "model": "openai/gpt-4o",
+            "model": "openai/gpt-6.1-terra",
         })
         assert resp.status_code == 200
         body = resp.get_data(as_text=True)
@@ -298,7 +298,7 @@ class TestChatGenerationLiteLLMEngine:
         resp = client.post("/v1/chat/generation", json={
             "prompt": "test",
             "engine": "litellm",
-            "model": "openai/gpt-4o",
+            "model": "openai/gpt-6.1-terra",
         })
         assert resp.status_code == 200
 
@@ -308,7 +308,7 @@ class TestChatGenerationLiteLLMEngine:
         resp = client.post("/v1/chat/generation", json={
             "prompt": "test",
             "engine": "litellm",
-            "model": "openai/gpt-4o",
+            "model": "openai/gpt-6.1-terra",
         })
         assert resp.status_code == 200
         assert "Error" in resp.get_data(as_text=True)
@@ -318,7 +318,7 @@ class TestChatGenerationLiteLLMEngine:
         client.post("/v1/chat/generation", json={
             "prompt": "test",
             "engine": "litellm",
-            "model": "openai/gpt-4o",
+            "model": "openai/gpt-6.1-terra",
         })
         call_kwargs = _fake_litellm.completion.call_args[1]
         assert call_kwargs["drop_params"] is True
@@ -328,7 +328,7 @@ class TestChatGenerationLiteLLMEngine:
         resp = client.post("/v1/chat/generation", json={
             "prompt": "test",
             "engine": "litellm",
-            "model": "openai/gpt-4o",
+            "model": "openai/gpt-6.1-terra",
             "isForPlatform": True,
         })
         assert resp.status_code == 200
